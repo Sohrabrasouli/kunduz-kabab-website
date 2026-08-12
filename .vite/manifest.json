@@ -1,0 +1,178 @@
+{
+  "_X.es-Cd4ZcX6z.js": {
+    "file": "kunduz-kabab-website/_next/static/chunks/X.es-Cd4ZcX6z.js",
+    "name": "X.es",
+    "imports": [
+      "_rolldown-runtime-DopmRS9R.js",
+      "_response-json-DpSe1UZ-.js",
+      "_framework-mA1nQdMo.js"
+    ]
+  },
+  "_app-elements-FOse-ntN.js": {
+    "file": "kunduz-kabab-website/_next/static/chunks/app-elements-FOse-ntN.js",
+    "name": "app-elements",
+    "imports": [
+      "_rolldown-runtime-DopmRS9R.js",
+      "_framework-mA1nQdMo.js",
+      "_hash-cFIsjheB.js"
+    ]
+  },
+  "_app-rsc-render-mode-ffkZDvQ2.js": {
+    "file": "kunduz-kabab-website/_next/static/chunks/app-rsc-render-mode-ffkZDvQ2.js",
+    "name": "app-rsc-render-mode",
+    "imports": [
+      "_rolldown-runtime-DopmRS9R.js"
+    ]
+  },
+  "_framework-mA1nQdMo.js": {
+    "file": "kunduz-kabab-website/_next/static/chunks/framework-mA1nQdMo.js",
+    "name": "framework",
+    "imports": [
+      "_rolldown-runtime-DopmRS9R.js"
+    ]
+  },
+  "_hash-cFIsjheB.js": {
+    "file": "kunduz-kabab-website/_next/static/chunks/hash-cFIsjheB.js",
+    "name": "hash"
+  },
+  "_headers-D9nq2-7i.js": {
+    "file": "kunduz-kabab-website/_next/static/chunks/headers-D9nq2-7i.js",
+    "name": "headers",
+    "imports": [
+      "_rolldown-runtime-DopmRS9R.js",
+      "_protocol-headers-DDiCry1o.js"
+    ]
+  },
+  "_navigation-errors-B11JfOBj.js": {
+    "file": "kunduz-kabab-website/_next/static/chunks/navigation-errors-B11JfOBj.js",
+    "name": "navigation-errors",
+    "imports": [
+      "_rolldown-runtime-DopmRS9R.js",
+      "_framework-mA1nQdMo.js"
+    ]
+  },
+  "_protocol-headers-DDiCry1o.js": {
+    "file": "kunduz-kabab-website/_next/static/chunks/protocol-headers-DDiCry1o.js",
+    "name": "protocol-headers"
+  },
+  "_query-BHFVc90d.js": {
+    "file": "kunduz-kabab-website/_next/static/chunks/query-BHFVc90d.js",
+    "name": "query"
+  },
+  "_response-json-DpSe1UZ-.js": {
+    "file": "kunduz-kabab-website/_next/static/chunks/response-json-DpSe1UZ-.js",
+    "name": "response-json",
+    "imports": [
+      "_rolldown-runtime-DopmRS9R.js",
+      "virtual:vinext-app-browser-entry",
+      "_framework-mA1nQdMo.js"
+    ]
+  },
+  "_rolldown-runtime-DopmRS9R.js": {
+    "file": "kunduz-kabab-website/_next/static/chunks/rolldown-runtime-DopmRS9R.js",
+    "name": "rolldown-runtime"
+  },
+  "_site-path-k1oyBjnB.js": {
+    "file": "kunduz-kabab-website/_next/static/chunks/site-path-k1oyBjnB.js",
+    "name": "site-path",
+    "imports": [
+      "_rolldown-runtime-DopmRS9R.js",
+      "_response-json-DpSe1UZ-.js",
+      "_framework-mA1nQdMo.js"
+    ]
+  },
+  "app/kitchen/page.tsx": {
+    "file": "kunduz-kabab-website/_next/static/chunks/page-Jp8H6xz4.js",
+    "name": "page",
+    "src": "app/kitchen/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-DopmRS9R.js",
+      "_response-json-DpSe1UZ-.js",
+      "_X.es-Cd4ZcX6z.js",
+      "_framework-mA1nQdMo.js"
+    ]
+  },
+  "app/order/page.tsx": {
+    "file": "kunduz-kabab-website/_next/static/chunks/page-BpFSzUt2.js",
+    "name": "page",
+    "src": "app/order/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-DopmRS9R.js",
+      "virtual:vinext-app-browser-entry",
+      "_site-path-k1oyBjnB.js",
+      "_response-json-DpSe1UZ-.js",
+      "_framework-mA1nQdMo.js",
+      "_app-elements-FOse-ntN.js",
+      "_protocol-headers-DDiCry1o.js",
+      "_query-BHFVc90d.js"
+    ],
+    "dynamicImports": [
+      "node_modules/vinext/dist/shims/internal/hybrid-client-route-owner.js",
+      "virtual:vinext-app-browser-entry",
+      "_app-elements-FOse-ntN.js",
+      "_app-rsc-render-mode-ffkZDvQ2.js",
+      "_headers-D9nq2-7i.js"
+    ]
+  },
+  "app/page.tsx": {
+    "file": "kunduz-kabab-website/_next/static/chunks/page-V_-t0azO.js",
+    "name": "page",
+    "src": "app/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-DopmRS9R.js",
+      "_site-path-k1oyBjnB.js",
+      "_response-json-DpSe1UZ-.js",
+      "_X.es-Cd4ZcX6z.js",
+      "_framework-mA1nQdMo.js"
+    ]
+  },
+  "node_modules/vinext/dist/shims/internal/hybrid-client-route-owner.js": {
+    "file": "kunduz-kabab-website/_next/static/chunks/hybrid-client-route-owner-WRO_31nx.js",
+    "name": "hybrid-client-route-owner",
+    "src": "node_modules/vinext/dist/shims/internal/hybrid-client-route-owner.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "virtual:vinext-app-browser-entry",
+      "_protocol-headers-DDiCry1o.js",
+      "_query-BHFVc90d.js"
+    ]
+  },
+  "node_modules/vinext/dist/shims/layout-segment-context.js": {
+    "file": "kunduz-kabab-website/_next/static/chunks/layout-segment-context-DZAuq3sP.js",
+    "name": "layout-segment-context",
+    "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-DopmRS9R.js",
+      "virtual:vinext-app-browser-entry",
+      "_framework-mA1nQdMo.js",
+      "_navigation-errors-B11JfOBj.js"
+    ]
+  },
+  "virtual:vinext-app-browser-entry": {
+    "file": "kunduz-kabab-website/_next/static/chunks/index-DB24rW2_.js",
+    "name": "index",
+    "src": "virtual:vinext-app-browser-entry",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-DopmRS9R.js",
+      "_framework-mA1nQdMo.js",
+      "_app-elements-FOse-ntN.js",
+      "_app-rsc-render-mode-ffkZDvQ2.js",
+      "_headers-D9nq2-7i.js",
+      "_navigation-errors-B11JfOBj.js",
+      "_hash-cFIsjheB.js"
+    ],
+    "dynamicImports": [
+      "node_modules/vinext/dist/shims/internal/hybrid-client-route-owner.js",
+      "virtual:vinext-app-browser-entry",
+      "node_modules/vinext/dist/shims/layout-segment-context.js",
+      "app/kitchen/page.tsx",
+      "app/page.tsx",
+      "app/order/page.tsx"
+    ]
+  }
+}
