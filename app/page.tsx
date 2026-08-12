@@ -85,6 +85,7 @@ const popularItems = popularDishNames
 
 export default function Home() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const menuResultsRef = useRef<HTMLDivElement>(null);
   const [activeCategory, setActiveCategory] = useState("popular");
   const [query, setQuery] = useState("");
   const [isPlaying, setIsPlaying] = useState(false);
@@ -143,6 +144,9 @@ export default function Home() {
   const selectCategory = (category: string) => {
     setActiveCategory(category);
     setQuery("");
+    window.requestAnimationFrame(() => {
+      menuResultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   };
 
   const toggleMotion = async () => {
@@ -287,56 +291,51 @@ export default function Home() {
         <section className="compact-menu" id="menu" aria-labelledby="menu-title">
           <header className="menu-intro">
             <div>
-              <p className="section-label">Kunduz Kabab</p>
+              <p className="section-label">Direct pickup menu</p>
               <h2 id="menu-title">Menu</h2>
             </div>
-            <p>
-              Order pickup here. Choose a dish, select any options, and add it to your cart.
-            </p>
+            <div className="menu-intro-copy">
+              <strong>Choose a dish. Make it yours. Add it to your order.</strong>
+              <p>Pickup at 3399 Clayton Rd. Payment is collected at the restaurant.</p>
+            </div>
           </header>
 
           <div className="menu-shell">
-            <div className="menu-photo" aria-hidden="true">
-              <Image src={sitePath("/images/gallery/zfc-0222.jpg")} alt="" fill sizes="(max-width: 820px) 100vw, 34vw" />
-              <div>
-                <Image src={sitePath("/favicon.png")} alt="" width={52} height={52} unoptimized />
-                <p>Kabobs, rice dishes, bolani, dumplings and more.</p>
-              </div>
-            </div>
-
             <div className="menu-browser">
-              <label className="menu-search">
-                <MagnifyingGlass size={20} />
-                <span className="visually-hidden">Search the menu</span>
-                <input
-                  type="text"
-                  role="searchbox"
-                  inputMode="search"
-                  placeholder="Search the menu"
-                  value={query}
-                  onChange={(event) => {
-                    setQuery(event.target.value);
-                  }}
-                />
-                {query ? <button type="button" aria-label="Clear search" onClick={() => setQuery("")}><X size={18} /></button> : null}
-              </label>
+              <div className="menu-toolbar">
+                <div className="menu-tabs" aria-label="Menu categories">
+                  <button type="button" className={activeCategory === "popular" && !query ? "active" : undefined} aria-pressed={activeCategory === "popular" && !query} onClick={() => selectCategory("popular")}>Popular</button>
+                  {menuSections.map((section) => (
+                    <button
+                      type="button"
+                      key={section.id}
+                      className={activeCategory === section.id && !query ? "active" : undefined}
+                      aria-pressed={activeCategory === section.id && !query}
+                      onClick={() => selectCategory(section.id)}
+                    >
+                      {shortCategoryLabels[section.id]}
+                    </button>
+                  ))}
+                </div>
 
-              <div className="menu-tabs" aria-label="Menu categories">
-                <button type="button" className={activeCategory === "popular" && !query ? "active" : undefined} aria-pressed={activeCategory === "popular" && !query} onClick={() => selectCategory("popular")}>Popular</button>
-                {menuSections.map((section) => (
-                  <button
-                    type="button"
-                    key={section.id}
-                    className={activeCategory === section.id && !query ? "active" : undefined}
-                    aria-pressed={activeCategory === section.id && !query}
-                    onClick={() => selectCategory(section.id)}
-                  >
-                    {shortCategoryLabels[section.id]}
-                  </button>
-                ))}
+                <label className="menu-search">
+                  <MagnifyingGlass size={20} />
+                  <span className="visually-hidden">Search the menu</span>
+                  <input
+                    type="text"
+                    role="searchbox"
+                    inputMode="search"
+                    placeholder="Search dishes"
+                    value={query}
+                    onChange={(event) => {
+                      setQuery(event.target.value);
+                    }}
+                  />
+                  {query ? <button type="button" aria-label="Clear search" onClick={() => setQuery("")}><X size={18} /></button> : null}
+                </label>
               </div>
 
-              <div className="menu-browser-heading" aria-live="polite">
+              <div className="menu-browser-heading" aria-live="polite" ref={menuResultsRef}>
                 <h3>{activeLabel}</h3>
                 <span>{categoryItems.length} {categoryItems.length === 1 ? "dish" : "dishes"}</span>
               </div>
