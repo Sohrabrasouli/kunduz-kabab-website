@@ -1,0 +1,59 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/.vinext/
+/out/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+/dist/
+/.wrangler/
+/build/*
+!/build/sites-vite-plugin.ts
+/output/
+/04_CONTENT_AND_ASSETS/
+/.playwright-cli/
+/examples/
+/public/file.svg
+/public/globe.svg
+/public/window.svg
+/public/images/menu/
+/public/images/gallery/*
+!/public/images/gallery/cover.jpg
+!/public/images/gallery/hero-table-film-desktop.jpg
+!/public/images/gallery/hero-table-film-mobile.jpg
+!/public/images/gallery/zfc-0076.jpg
+!/public/images/gallery/zfc-0196.jpg
+!/public/images/gallery/zfc-0202.jpg
+!/public/images/gallery/zfc-0222.jpg
+!/public/images/gallery/zfc-0237.jpg
+/outputs/
+/work/
