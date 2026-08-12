@@ -28,7 +28,8 @@ test("server-renders the direct-order Kunduz restaurant website", async () => {
   assert.match(html, /Charbroiled skewers served with plain rice and fresh salad/);
   assert.match(html, /View menu/);
   assert.match(html, /<h2 id="menu-title">Menu<\/h2>/);
-  assert.match(html, /Order pickup here\. Choose a dish, select any options, and add it to your cart/);
+  assert.match(html, /Choose a dish\. Make it yours\. Add it to your order\./);
+  assert.match(html, /Pickup at 3399 Clayton Rd\. Payment is collected at the restaurant\./);
   assert.match(html, /Popular dishes/);
   assert.match(html, /Order Bolani/);
   assert.match(html, /Add to cart/);
@@ -71,6 +72,7 @@ test("keeps motion, menu, review evidence and direct-order boundaries", async ()
   assert.doesNotMatch(page, /hero-order-orb|Explore \{totalDishes\} dishes/);
   assert.doesNotMatch(page, /order\.online|ORDER_URL/);
   assert.match(page, /setSelectedDish\(item\)/);
+  assert.doesNotMatch(page, /className="menu-photo"/);
   assert.match(page, /OrderExperience/);
   assert.match(orderData, /Bolani: \["bologna"/);
   assert.match(orderData, /Public review evidence|sources\.restaurantji/);
