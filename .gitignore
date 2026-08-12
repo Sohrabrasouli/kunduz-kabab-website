@@ -41,6 +41,7 @@ yarn-error.log*
 /output/
 /04_CONTENT_AND_ASSETS/
 /.playwright-cli/
+/.github-pages/
 /examples/
 /public/file.svg
 /public/globe.svg

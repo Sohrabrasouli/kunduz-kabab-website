@@ -9,8 +9,12 @@
     "dev": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext dev",
     "build": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext build",
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
-    "test": "npm run build && node --test tests/*.test.mjs",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "test": "npm run build && node --test tests/menu-source-truth.test.mjs tests/rendered-html.test.mjs",
+    "build:pages": "GITHUB_PAGES=true vinext build",
+    "export:pages": "node scripts/export-github-pages.mjs",
+    "pages": "npm run build:pages && npm run export:pages",
+    "test:pages": "npm run pages && node --test tests/github-pages.test.mjs",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern .github-pages",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {

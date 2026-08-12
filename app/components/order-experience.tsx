@@ -16,6 +16,7 @@ import {
 import Image from "next/image";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { orderDishById, type OrderDish } from "../order-data";
+import { orderApiUrl } from "../order-api";
 import { readJsonResponse } from "../response-json";
 
 type CartLine = {
@@ -351,7 +352,7 @@ export function OrderExperience({
     const form = new FormData(event.currentTarget);
 
     try {
-      const response = await fetch("/api/orders", {
+      const response = await fetch(orderApiUrl("/api/orders"), {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({

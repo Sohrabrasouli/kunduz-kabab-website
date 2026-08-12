@@ -11,6 +11,25 @@ type RequestedItem = {
 
 class OrderValidationError extends Error {}
 
+const GITHUB_PAGES_ORIGIN = "https://sohrabrasouli.github.io";
+
+function withOrderCors(request: Request, response: Response) {
+  const origin = request.headers.get("origin");
+  if (origin !== GITHUB_PAGES_ORIGIN) return response;
+
+  const headers = new Headers(response.headers);
+  headers.set("access-control-allow-origin", origin);
+  headers.set("access-control-allow-methods", "GET, POST, OPTIONS");
+  headers.set("access-control-allow-headers", "content-type");
+  headers.append("vary", "origin");
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 function cleanText(value: unknown, maxLength: number) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
@@ -32,7 +51,7 @@ function newOrderNumber() {
   return `KK-${stamp}-${code}`;
 }
 
-export async function POST(request: Request) {
+async function createOrder(request: Request) {
   try {
     const payload = (await request.json()) as {
       customerName?: unknown;
@@ -134,7 +153,7 @@ export async function POST(request: Request) {
   }
 }
 
-export async function GET(request: Request) {
+async function findOrder(request: Request) {
   try {
     const url = new URL(request.url);
     const orderNumber = cleanText(url.searchParams.get("order"), 30);
@@ -179,4 +198,16 @@ export async function GET(request: Request) {
   } catch (error) {
     return orderFailureResponse(error);
   }
+}
+
+export async function POST(request: Request) {
+  return withOrderCors(request, await createOrder(request));
+}
+
+export async function GET(request: Request) {
+  return withOrderCors(request, await findOrder(request));
+}
+
+export function OPTIONS(request: Request) {
+  return withOrderCors(request, new Response(null, { status: 204 }));
 }

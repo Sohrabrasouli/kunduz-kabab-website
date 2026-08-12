@@ -79,7 +79,7 @@ test("keeps motion, menu, review evidence and direct-order boundaries", async ()
   assert.doesNotMatch(orderData, /categoryImages|images\/menu\/menu-|conversation\.jpg/);
   assert.match(orderData, /orderable: priceCents !== null/);
   assert.match(orderExperience, /No third-party checkout/);
-  assert.match(orderExperience, /fetch\("\/api\/orders"/);
+  assert.match(orderExperience, /orderApiUrl\("\/api\/orders"\)/);
   assert.match(orderExperience, /Payment is collected at pickup/);
   assert.match(orderExperience, /See reviews or review Kunduz/);
   assert.doesNotMatch(orderExperience, /Visual ordering concept|supplied-menu preview/);
