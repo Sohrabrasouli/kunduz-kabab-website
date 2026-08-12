@@ -64,7 +64,14 @@ test("keeps motion, menu, review evidence and direct-order boundaries", async ()
   assert.doesNotMatch(page, /categoryItems\.slice\(0, 6\)|showAll|setShowAll/);
   assert.match(page, /kunduz-table-film-desktop\.mp4/);
   assert.match(page, /kunduz-table-film-mobile\.mp4/);
-  assert.match(page, /preload="metadata"/);
+  assert.match(page, /autoPlay/);
+  assert.match(page, /muted/);
+  assert.match(page, /loop/);
+  assert.match(page, /playsInline/);
+  assert.match(page, /preload="auto"/);
+  assert.match(page, /visibilitychange/);
+  assert.match(page, /pageshow/);
+  assert.doesNotMatch(page, /motion-button|Pause background film|Play background film|toggleMotion/);
   assert.match(page, /onTimeUpdate/);
   assert.match(page, /heroScenes\[activeHeroScene\]/);
   assert.match(page, /Shami & chicken kabob/);
@@ -107,6 +114,8 @@ test("keeps motion, menu, review evidence and direct-order boundaries", async ()
   assert.match(migration, /CREATE TABLE `orders`/);
   assert.match(layout, /Kunduz Kabab \| Afghan Restaurant in Concord, CA/);
   assert.match(styles, /prefers-reduced-motion:\s*reduce/);
+  assert.doesNotMatch(styles, /\.motion-button/);
+  assert.doesNotMatch(styles, /\.hero-film\s*\{\s*visibility:\s*hidden/);
   assert.match(styles, /:focus-visible/);
   assert.match(
     styles,

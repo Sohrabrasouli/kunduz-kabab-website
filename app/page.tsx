@@ -7,9 +7,7 @@ import {
   List,
   MagnifyingGlass,
   MapPin,
-  Pause,
   Phone,
-  Play,
   UsersThree,
   X,
 } from "@phosphor-icons/react";
@@ -88,8 +86,6 @@ export default function Home() {
   const menuResultsRef = useRef<HTMLDivElement>(null);
   const [activeCategory, setActiveCategory] = useState("popular");
   const [query, setQuery] = useState("");
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [motionAllowed, setMotionAllowed] = useState(false);
   const [activeHeroScene, setActiveHeroScene] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedDish, setSelectedDish] = useState<OrderDish | null>(null);
@@ -102,26 +98,39 @@ export default function Home() {
   };
 
   useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const video = videoRef.current;
+    if (!video) return;
 
-    const syncMotion = () => {
-      const allowMotion = !preference.matches;
-      setMotionAllowed(allowMotion);
+    video.muted = true;
+    video.defaultMuted = true;
 
-      if (!videoRef.current) return;
-      if (allowMotion) {
-        videoRef.current.play().catch(() => setIsPlaying(false));
-      } else {
-        videoRef.current.pause();
-        videoRef.current.currentTime = 0;
-        setActiveHeroScene(0);
-        setIsPlaying(false);
-      }
+    const keepFilmMoving = () => {
+      if (document.hidden) return;
+      void video.play().catch(() => {
+        // Muted inline playback retries on the next media or page lifecycle event.
+      });
     };
 
-    syncMotion();
-    preference.addEventListener("change", syncMotion);
-    return () => preference.removeEventListener("change", syncMotion);
+    const resumeWhenVisible = () => {
+      if (document.visibilityState === "visible") keepFilmMoving();
+    };
+
+    keepFilmMoving();
+    video.addEventListener("canplay", keepFilmMoving);
+    video.addEventListener("pause", keepFilmMoving);
+    document.addEventListener("visibilitychange", resumeWhenVisible);
+    window.addEventListener("pageshow", keepFilmMoving);
+    window.addEventListener("pointerdown", keepFilmMoving, { passive: true });
+    window.addEventListener("touchstart", keepFilmMoving, { passive: true });
+
+    return () => {
+      video.removeEventListener("canplay", keepFilmMoving);
+      video.removeEventListener("pause", keepFilmMoving);
+      document.removeEventListener("visibilitychange", resumeWhenVisible);
+      window.removeEventListener("pageshow", keepFilmMoving);
+      window.removeEventListener("pointerdown", keepFilmMoving);
+      window.removeEventListener("touchstart", keepFilmMoving);
+    };
   }, []);
 
   const categoryItems = useMemo(() => {
@@ -147,16 +156,6 @@ export default function Home() {
     window.requestAnimationFrame(() => {
       menuResultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-  };
-
-  const toggleMotion = async () => {
-    if (!videoRef.current) return;
-    if (videoRef.current.paused) {
-      setMotionAllowed(true);
-      await videoRef.current.play().catch(() => setIsPlaying(false));
-    } else {
-      videoRef.current.pause();
-    }
   };
 
   const syncHeroScene = (currentTime: number) => {
@@ -198,24 +197,21 @@ export default function Home() {
           <video
             ref={videoRef}
             className="hero-film"
-            autoPlay={motionAllowed}
+            autoPlay
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
             disablePictureInPicture
+            disableRemotePlayback
             aria-hidden="true"
             poster={sitePath("/images/gallery/hero-table-film-desktop.jpg")}
             onLoadedMetadata={() => {
               setActiveHeroScene(0);
-              if (motionAllowed) {
-                videoRef.current?.play().catch(() => setIsPlaying(false));
-              }
+              void videoRef.current?.play().catch(() => {});
             }}
             onTimeUpdate={(event) => syncHeroScene(event.currentTarget.currentTime)}
             onSeeked={(event) => syncHeroScene(event.currentTarget.currentTime)}
-            onPlay={() => setIsPlaying(true)}
-            onPause={() => setIsPlaying(false)}
           >
             <source media="(max-width: 820px)" src={sitePath("/videos/kunduz-table-film-mobile.mp4")} type="video/mp4" />
             <source src={sitePath("/videos/kunduz-table-film-desktop.mp4")} type="video/mp4" />
@@ -271,15 +267,6 @@ export default function Home() {
               </button>
             </div>
           </div>
-
-          <button
-            className="motion-button"
-            type="button"
-            onClick={toggleMotion}
-            aria-label={isPlaying ? "Pause background film" : "Play background film"}
-          >
-            {isPlaying ? <Pause size={18} weight="fill" /> : <Play size={18} weight="fill" />}
-          </button>
 
           <div className="hero-quick-links" aria-label="Restaurant quick actions">
             <a href={MAP_URL} target="_blank" rel="noreferrer"><MapPin size={23} /> <span>Directions</span></a>
