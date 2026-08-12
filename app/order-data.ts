@@ -1,4 +1,5 @@
 import { menuSections, type MenuItem } from "./menu-data";
+import { sitePath } from "./site-path";
 
 export type ReviewSource = {
   label: string;
@@ -67,18 +68,18 @@ const sources = {
 } satisfies Record<string, ReviewSource>;
 
 const dishImages: Record<string, string> = {
-  Bolani: "/images/dishes/verified/bolani-supplied-menu.jpg",
-  Manto: "/images/dishes/verified/manto-supplied-menu.jpg",
-  "Bodinjon Borani": "/images/dishes/verified/bodinjon-borani-live.jpg",
-  "Tikka Kabob": "/images/dishes/verified/lamb-tikka-kabob-live.jpg",
-  "Chopan Kabob": "/images/dishes/verified/chopan-kabob-live.jpg",
-  "Shami Kabob": "/images/dishes/verified/shami-kabob-live.jpg",
-  "Chicken Kabob": "/images/dishes/verified/chicken-kabob-live.jpg",
-  "Chapli Kabob": "/images/dishes/verified/chapli-kabob-supplied-menu.jpg",
-  "Qabili Pallau": "/images/dishes/verified/qabili-pallau-live.jpg",
-  "Muling Pallau": "/images/dishes/verified/muling-pallau-live.jpg",
-  "Afghan Burger": "/images/dishes/verified/afghan-burger-live.jpg",
-  Baklava: "/images/dishes/verified/baklava-live.jpg",
+  Bolani: sitePath("/images/dishes/verified/bolani-supplied-menu.jpg"),
+  Manto: sitePath("/images/dishes/verified/manto-supplied-menu.jpg"),
+  "Bodinjon Borani": sitePath("/images/dishes/verified/bodinjon-borani-live.jpg"),
+  "Tikka Kabob": sitePath("/images/dishes/verified/lamb-tikka-kabob-live.jpg"),
+  "Chopan Kabob": sitePath("/images/dishes/verified/chopan-kabob-live.jpg"),
+  "Shami Kabob": sitePath("/images/dishes/verified/shami-kabob-live.jpg"),
+  "Chicken Kabob": sitePath("/images/dishes/verified/chicken-kabob-live.jpg"),
+  "Chapli Kabob": sitePath("/images/dishes/verified/chapli-kabob-supplied-menu.jpg"),
+  "Qabili Pallau": sitePath("/images/dishes/verified/qabili-pallau-live.jpg"),
+  "Muling Pallau": sitePath("/images/dishes/verified/muling-pallau-live.jpg"),
+  "Afghan Burger": sitePath("/images/dishes/verified/afghan-burger-live.jpg"),
+  Baklava: sitePath("/images/dishes/verified/baklava-live.jpg"),
 };
 
 const dishImageAlts: Record<string, string> = {

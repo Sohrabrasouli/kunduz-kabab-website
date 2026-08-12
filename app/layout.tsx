@@ -1,7 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import { sitePath } from "./site-path";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_BASE_PATH
+      ? "https://sohrabrasouli.github.io/"
+      : "https://kunduz-kabab-concord.sohrb.chatgpt.site/",
+  ),
   title: "Kunduz Kabab | Afghan Restaurant in Concord, CA",
   description:
     "Kunduz Kabab is an Afghan restaurant in Concord serving kabobs, pallau, bolani, dumplings, stews and group plates.",
@@ -14,9 +20,9 @@ export const metadata: Metadata = {
     "Bolani",
   ],
   icons: {
-    icon: "/favicon.png",
-    shortcut: "/favicon.png",
-    apple: "/favicon.png",
+    icon: sitePath("/favicon.png"),
+    shortcut: sitePath("/favicon.png"),
+    apple: sitePath("/favicon.png"),
   },
   openGraph: {
     title: "Kunduz Kabab | Afghan Restaurant in Concord",
@@ -27,7 +33,7 @@ export const metadata: Metadata = {
     siteName: "Kunduz Kabab",
     images: [
       {
-        url: "/images/gallery/hero-table-film-desktop.jpg",
+        url: sitePath("/images/gallery/hero-table-film-desktop.jpg"),
         width: 1920,
         height: 1080,
         alt: "Kabobs, rice and salad from Kunduz Kabab",

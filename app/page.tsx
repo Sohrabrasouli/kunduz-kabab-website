@@ -22,6 +22,7 @@ import {
   orderMenuItems,
   type OrderDish,
 } from "./order-data";
+import { sitePath } from "./site-path";
 
 const MAP_URL =
   "https://www.google.com/maps/dir/?api=1&destination=3399+Clayton+Rd%2C+Concord%2C+CA+94519";
@@ -200,7 +201,7 @@ export default function Home() {
             preload="metadata"
             disablePictureInPicture
             aria-hidden="true"
-            poster="/images/gallery/hero-table-film-desktop.jpg"
+            poster={sitePath("/images/gallery/hero-table-film-desktop.jpg")}
             onLoadedMetadata={() => {
               setActiveHeroScene(0);
               if (motionAllowed) {
@@ -212,14 +213,14 @@ export default function Home() {
             onPlay={() => setIsPlaying(true)}
             onPause={() => setIsPlaying(false)}
           >
-            <source media="(max-width: 820px)" src="/videos/kunduz-table-film-mobile.mp4" type="video/mp4" />
-            <source src="/videos/kunduz-table-film-desktop.mp4" type="video/mp4" />
+            <source media="(max-width: 820px)" src={sitePath("/videos/kunduz-table-film-mobile.mp4")} type="video/mp4" />
+            <source src={sitePath("/videos/kunduz-table-film-desktop.mp4")} type="video/mp4" />
           </video>
           <div className="hero-film-shade" aria-hidden="true" />
 
           <header className="glass-nav">
             <a className="nav-brand" href="#top" aria-label="Kunduz Kabab home">
-              <Image src="/favicon.png" alt="" width={42} height={42} unoptimized />
+              <Image src={sitePath("/favicon.png")} alt="" width={42} height={42} unoptimized />
               <span>Kunduz Kabab</span>
             </a>
             <nav className="nav-links" aria-label="Main navigation">
@@ -296,9 +297,9 @@ export default function Home() {
 
           <div className="menu-shell">
             <div className="menu-photo" aria-hidden="true">
-              <Image src="/images/gallery/zfc-0222.jpg" alt="" fill sizes="(max-width: 820px) 100vw, 34vw" />
+              <Image src={sitePath("/images/gallery/zfc-0222.jpg")} alt="" fill sizes="(max-width: 820px) 100vw, 34vw" />
               <div>
-                <Image src="/favicon.png" alt="" width={52} height={52} unoptimized />
+                <Image src={sitePath("/favicon.png")} alt="" width={52} height={52} unoptimized />
                 <p>Kabobs, rice dishes, bolani, dumplings and more.</p>
               </div>
             </div>
@@ -391,7 +392,7 @@ export default function Home() {
 
         <section className="restaurant-details" id="visit" aria-labelledby="visit-title">
           <div className="details-photo">
-            <Image src="/images/gallery/zfc-0202.jpg" alt="Kunduz Kabab mixed grill plate" fill sizes="(max-width: 820px) 100vw, 42vw" />
+            <Image src={sitePath("/images/gallery/zfc-0202.jpg")} alt="Kunduz Kabab mixed grill plate" fill sizes="(max-width: 820px) 100vw, 42vw" />
           </div>
           <div className="details-content">
             <p className="section-label">Visit and groups</p>
@@ -423,12 +424,12 @@ export default function Home() {
       </main>
 
       <footer className="site-footer">
-        <a className="footer-brand" href="#top"><Image src="/favicon.png" alt="" width={42} height={42} unoptimized /><span>Kunduz Kabab</span></a>
+        <a className="footer-brand" href="#top"><Image src={sitePath("/favicon.png")} alt="" width={42} height={42} unoptimized /><span>Kunduz Kabab</span></a>
         <p>Afghan restaurant in Concord, California · Photography by Latif Galerie</p>
         <nav aria-label="Footer navigation">
           <a href="#menu">Menu</a>
           <button type="button" onClick={openOrder}>Order</button>
-          <a href="/order">Check order</a>
+          <a href={sitePath("/order")}>Check order</a>
           <a href="#visit">Visit</a>
           <a href="https://www.instagram.com/kunduzkabab/" target="_blank" rel="noreferrer"><InstagramLogo size={19} /> Instagram</a>
         </nav>

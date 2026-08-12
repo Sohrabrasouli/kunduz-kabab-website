@@ -5,7 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { orderApiUrl } from "../order-api";
 import { readJsonResponse } from "../response-json";
+import { sitePath } from "../site-path";
 
 type OrderStatus = {
   orderNumber: string;
@@ -42,7 +44,9 @@ export default function OrderStatusPage() {
     setError("");
     setResult(null);
     try {
-      const response = await fetch(`/api/orders?order=${encodeURIComponent(orderNumber)}&phone=${encodeURIComponent(phone)}`);
+      const response = await fetch(
+        orderApiUrl(`/api/orders?order=${encodeURIComponent(orderNumber)}&phone=${encodeURIComponent(phone)}`),
+      );
       const data = await readJsonResponse<{ order?: OrderStatus; error?: string }>(
         response,
         "Order status is unavailable right now. Please call Kunduz at (925) 471-0033.",
@@ -60,7 +64,7 @@ export default function OrderStatusPage() {
     <main className="order-status-page">
       <Link href="/" className="order-status-back"><ArrowLeft size={18} /> Back to Kunduz</Link>
       <section className="order-status-card">
-        <Image src="/images/brand-lockup.png" alt="Kunduz Kabab" width={1200} height={769} priority />
+        <Image src={sitePath("/images/brand-lockup.png")} alt="Kunduz Kabab" width={1200} height={769} priority />
         <p className="section-label">Direct pickup order</p>
         <h1>Check your order</h1>
         <p>Use the order number and mobile number entered at checkout.</p>

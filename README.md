@@ -2,9 +2,11 @@
 
 ## Open the live restaurant website
 
-**[kunduz-kabab-concord.sohrb.chatgpt.site](https://kunduz-kabab-concord.sohrb.chatgpt.site)**
+**[sohrabrasouli.github.io/kunduz-kabab-website](https://sohrabrasouli.github.io/kunduz-kabab-website/)**
 
-This is the working full-stack website for Kunduz Kabab in Concord, California.
+This is the customer-facing website for Kunduz Kabab in Concord, California,
+published from this GitHub repository with the direct-order service connected
+behind it.
 It keeps the approved dark, cinematic restaurant direction and adds a complete
 direct pickup-order journey without sending customers to a marketplace.
 
