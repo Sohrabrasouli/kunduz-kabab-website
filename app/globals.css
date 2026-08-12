@@ -137,8 +137,11 @@ p {
 }
 
 .hero-film {
+  backface-visibility: hidden;
   filter: brightness(0.6) saturate(1.04) contrast(1.04);
   object-fit: cover;
+  object-position: center;
+  transform: translateZ(0);
   z-index: -3;
 }
 
@@ -352,24 +355,6 @@ p {
 
 .secondary-button:hover {
   background: rgba(8, 7, 5, 0.84);
-}
-
-.motion-button {
-  align-items: center;
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  background: rgba(8, 7, 5, 0.7);
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  bottom: 2.25rem;
-  display: inline-flex;
-  height: 44px;
-  justify-content: center;
-  left: 2rem;
-  padding: 0;
-  position: absolute;
-  width: 44px;
-  z-index: 5;
 }
 
 .hero-quick-links {
@@ -2400,11 +2385,6 @@ p {
     display: none;
   }
 
-  .motion-button {
-    bottom: 5.2rem;
-    left: 1rem;
-  }
-
   .menu-intro {
     align-items: start;
     gap: 1.5rem;
@@ -2766,17 +2746,4 @@ p {
     transition-duration: 0.01ms !important;
   }
 
-  .hero-film {
-    visibility: hidden;
-  }
-
-  .cinema-hero {
-    background: var(--coal) url("../../../images/gallery/hero-table-film-desktop.jpg") center / cover no-repeat;
-  }
-}
-
-@media (max-width: 820px) and (prefers-reduced-motion: reduce) {
-  .cinema-hero {
-    background-image: url("../../../images/gallery/hero-table-film-mobile.jpg");
-  }
 }
