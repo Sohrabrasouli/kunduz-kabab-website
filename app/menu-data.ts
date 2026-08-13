@@ -4,6 +4,7 @@ export type MenuItem = {
   price: string;
   description?: string;
   tags?: string[];
+  ownerReviewNote?: string;
 };
 
 export type MenuSection = {
@@ -85,6 +86,8 @@ export const menuSections: MenuSection[] = [
         price: "$6.99",
         description:
           "Afghan-style noodle and vegetable soup topped with homemade yogurt and your choice of ground beef.",
+        ownerReviewNote:
+          "Confirm whether ground beef is optional and complete the unfinished wording in the supplied menu.",
       },
       {
         name: "Samosa",
@@ -146,6 +149,8 @@ export const menuSections: MenuSection[] = [
         price: "$17.99",
         description:
           "Charbroiled lamb shish kabob marinated with the house seasoning, served as six skewers with naan.",
+        ownerReviewNote:
+          "Confirm that one order is six skewers and includes naan; this serving statement is unusual.",
       },
       {
         name: "Combo Kabob Plate",
@@ -154,6 +159,8 @@ export const menuSections: MenuSection[] = [
         description:
           "Choose a combination of Chapli, Tikka, Chicken, Lamb Chops or Shami.",
         tags: ["Choose two"],
+        ownerReviewNote:
+          "Confirm that the customer chooses exactly two kabobs and whether every listed selection is included at this price.",
       },
       {
         name: "Chopan Kabob",
@@ -223,6 +230,8 @@ export const menuSections: MenuSection[] = [
         price: "$6.99",
         description:
           "Two grilled patties with mint, cilantro, tomato, onion and house spices, as described on the supplied menu.",
+        ownerReviewNote:
+          "The name says quail, but the supplied description says ground beef patties. Confirm the correct dish and description.",
       },
       {
         name: "Vegetable Kabob",
@@ -238,6 +247,8 @@ export const menuSections: MenuSection[] = [
         price: "Ask",
         description: "Arabic-style whole roasted lamb with the house seasoning.",
         tags: ["Advance order"],
+        ownerReviewNote:
+          "Add the current price, serving size and minimum advance notice.",
       },
       {
         name: "Kunduz Combo Plate",
@@ -301,6 +312,8 @@ export const menuSections: MenuSection[] = [
         price: "$16.99 / lb",
         description:
           "Bone-in lamb with tomatoes, green peppers, garlic, ginger and cilantro.",
+        ownerReviewNote:
+          "Confirm the minimum order weight and expected preparation time.",
       },
       {
         name: "Chicken Shinwari Karahi",
@@ -308,6 +321,8 @@ export const menuSections: MenuSection[] = [
         price: "$14.99 / lb",
         description:
           "Bone-in chicken with tomatoes, green peppers, garlic, ginger and cilantro.",
+        ownerReviewNote:
+          "Confirm the minimum order weight and expected preparation time.",
       },
     ],
   },
@@ -333,6 +348,8 @@ export const menuSections: MenuSection[] = [
         price: "$6.99",
         description:
           "Lettuce, cheese, pickles, tomato, onion and white sauce on a toasted bun, served with fries.",
+        ownerReviewNote:
+          "Confirm the patty or protein; it is missing from the supplied description.",
       },
       {
         name: "Turkish Wrap",
@@ -403,12 +420,14 @@ export const menuSections: MenuSection[] = [
         native: "چای سبز / سیاه",
         price: "Ask",
         description: "Black tea, green tea or saffron tea.",
+        ownerReviewNote: "Add the current price and confirm whether all three teas use one price.",
       },
       {
         name: "Indian Chai",
         native: "شیر چای",
         price: "Ask",
         description: "Milk and black tea with malayee topping.",
+        ownerReviewNote: "Add the current price.",
       },
       { name: "Yogurt Drink", price: "$3.99" },
       { name: "Carrot Fresh Juice", price: "$5.99" },

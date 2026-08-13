@@ -14,7 +14,7 @@ direct pickup-order journey without sending customers to a marketplace.
 
 - browse the real 57-dish supplied menu by category or search
 - search common spellings such as `bologna`, `palau`, `palaw` and `kabob`
-- see only dish photos that were verified against Kunduz's supplied menu or current merchant catalog
+- see only approved Latif Galerie restaurant photography, never a guessed dish photo
 - open any dish in an order-first Kunduz Kabab panel
 - read the supplied description and price, choose required options, and keep the Add-to-cart control visible
 - see grounded public-review evidence with links when evidence exists
@@ -48,14 +48,38 @@ confirm the operating policy for:
 
 The complete decision list is in `OWNER-FACTS-TO-CONFIRM.md`.
 
+## Owner-review package
+
+- Owner website review: add `?owner-review=1#menu` to the live website URL.
+- Ten unresolved menu facts are shown only in owner-review mode. Customer mode
+  stays clean and keeps those affected items in a safe `Needs confirmation`
+  state.
+- The print-ready review menu is
+  `public/downloads/Kunduz-Kabab-owner-review-menu.pdf`. It contains all 57
+  dishes, the ten owner questions and a QR back to the owner-review menu. The
+  owner-review banner provides a direct download.
+- The supplied source and checksum are recorded in `MENU-SOURCE-LOCK.md`.
+- `CLOVER-CONNECTION-PLAN.md` contains the one-hour activation checklist for
+  Amon and the restaurant.
+
 ## Evidence and imagery
 
 - Public review links are stored with the dishes they support. The site does
   not turn review summaries into invented quotations.
-- Supplied Kunduz photography remains the primary restaurant imagery.
-- Dish cards never reuse a full brochure page or generic category image as if it
-  were a photograph of a specific dish. Twelve individually verified dish
-  images are used; dishes without a verified photo remain intentionally text-led.
+- Approved Latif Galerie photography is the only food photography in the public
+  build.
+- The gallery does not label exact dishes, so the website presents those images
+  as restaurant photography and keeps every dish row intentionally text-led
+  until Amon confirms the exact original file-to-dish map.
+
+## Clover payment boundary
+
+The Clover connection layer, 57-item catalog map, readiness endpoint and locked
+checkout endpoint are prepared. Live card, Apple Pay and Google Pay remain
+disabled until Amon authorizes the merchant account and confirms tax, pickup,
+printer, cancellation and refund settings. The locked endpoint cannot create a
+partial or unauthorized payment. Cash-at-pickup remains available for owner
+review.
 
 ## Local setup
 
@@ -79,6 +103,7 @@ The database binding is declared in `.openai/hosting.json`, the schema lives in
 ```bash
 npm test
 npm run lint
+npm run test:pages
 ```
 
 The release visual, source, responsive, accessibility, and interaction review is

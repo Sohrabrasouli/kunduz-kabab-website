@@ -15,7 +15,9 @@ test("GitHub Pages export keeps the restaurant assets and order journey", async 
 
   assert.match(home, new RegExp(`${basePath}/_next/static/`));
   assert.match(home, new RegExp(`${basePath}/videos/kunduz-table-film-mobile\\.mp4`));
-  assert.match(home, new RegExp(`${basePath}/images/dishes/verified/bolani-supplied-menu\\.jpg`));
+  assert.match(home, new RegExp(`${basePath}/images/gallery/zfc-0076\\.jpg`));
+  assert.match(home, /Restaurant photography by Latif Galerie/);
+  assert.doesNotMatch(home, /images\/dishes\/verified/);
   assert.match(home, /Afghan restaurant in Concord\./);
   assert.match(order, /Check your order/);
   assert.match(order, new RegExp(`${basePath}/images/brand-lockup\\.png`));
@@ -36,5 +38,6 @@ test("GitHub Pages export keeps the restaurant assets and order journey", async 
     access(new URL(".github-pages/_next/static", root)),
     access(new URL(".github-pages/favicon.png", root)),
     access(new URL(".github-pages/videos/kunduz-table-film-desktop.mp4", root)),
+    access(new URL(".github-pages/downloads/Kunduz-Kabab-owner-review-menu.pdf", root)),
   ]);
 });

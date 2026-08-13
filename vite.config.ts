@@ -14,9 +14,19 @@ const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 const localBindingConfig = {
   main: "./worker/index.ts",
   compatibility_flags: ["nodejs_compat"],
-  vars: process.env.KUNDUZ_KITCHEN_PIN
-    ? { KUNDUZ_KITCHEN_PIN: process.env.KUNDUZ_KITCHEN_PIN }
-    : {},
+  vars: Object.fromEntries(
+    [
+      "KUNDUZ_KITCHEN_PIN",
+      "CLOVER_MODE",
+      "CLOVER_MERCHANT_ID",
+      "CLOVER_PRIVATE_TOKEN",
+      "CLOVER_PUBLIC_ACCESS_KEY",
+      "CLOVER_PICKUP_ORDER_TYPE_ID",
+      "CLOVER_WEBHOOK_SECRET",
+    ]
+      .filter((key) => process.env[key])
+      .map((key) => [key, process.env[key] as string]),
+  ),
   d1_databases: d1
     ? [
         {
