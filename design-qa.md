@@ -1,131 +1,116 @@
-# Kunduz Kabab release design QA
+# Kunduz Kabab final owner-review design QA
 
 Date: 2026-08-12
 
-## Result
+## Outcome
 
-The local customer website passes the release-level UI, menu, image, ordering,
-responsive, accessibility, build, and browser checks documented below. The
-large center hero logo is removed; the real Kunduz logo remains in the
-navigation. No P0, P1, or P2 customer-interface defect remains in this audit.
+The customer website, owner-review mode, 57-dish menu, cart, cash-at-pickup
+checkout, status lookup, Latif-only photo treatment, printed-menu proof and
+locked Clover integration boundary passed the release audit below.
 
-## Source hierarchy used
+This is a design and implementation pass. Live Clover payment remains correctly
+locked behind Amon’s merchant authorization and the recorded restaurant checks.
 
-1. The owner-supplied 57-item text menu controls customer-facing item names and
-   direct-order prices.
-2. The eight owner-supplied menu images provide label-level food-image evidence
-   and historical brochure comparison.
-3. Current Kunduz merchant-catalog images are used only where one image is tied
-   to one named dish.
-4. Gallery photography is used for the restaurant atmosphere and food-led hero,
-   not guessed as a specific menu item.
+## Visual truth
 
-Conflicting older brochure or current marketplace prices were not silently
-mixed into the direct menu.
+- Approved target:
+  `/Users/froghsediqi/.codex/generated_images/019ff3b9-b4e6-7290-afd4-9eb5a6101128/exec-741c92ea-c2f5-40d4-a912-3a16dda59100.png`
+- Current desktop implementation at 1440 × 1000:
+  `output/owner-review-2026-08-12/06-desktop-hero.png`
+- Side-by-side comparison:
+  `output/owner-review-2026-08-12/design-qa-comparison.png`
 
-## Main corrections
+The implementation preserves the approved dark, cinematic food-first direction,
+glass navigation, restrained red action color and prominent restaurant utility.
+It intentionally replaces the oversized center `KUNDUZ` word with a readable
+restaurant statement and synchronized food captions, following the owner’s
+approved correction.
 
-- Removed the oversized center hero logo and generic wordmark treatment.
-- Kept the small real logo in the top navigation.
-- Replaced the blocked hero with a short truthful statement: `Afghan restaurant
-  in Concord.`
-- Replaced the thin decorative hero and wordmark typography with a sturdier,
-  readable restaurant serif and a clear navigation wordmark.
-- Synchronized six short hero captions to the six actual film images: lamb and
-  chicken kabobs, Bolani, Chapli and chicken, lamb tikka and chicken, a mixed
-  grill plate, and Shami and chicken.
-- Made `Menu` the menu, with eight categories, search, visible dish counts, and
-  all 57 supplied items.
-- Removed menu truncation and category-page image fallbacks.
-- Replaced misleading generated dish concepts with twelve exact, individually
-  verified dish assets.
-- Left a dish text-first when no exact image could be verified.
-- Kept direct ordering on the Kunduz site: dish choices, quantity, cart,
-  checkout, receipt, and status lookup.
-- Changed the ordering guide to speak as Kunduz Kabab; dishes do not speak as
-  characters.
-- Blocked one-tap ordering for ambiguous or variable-price items. Those items
-  use a clear call-to-confirm action without a meaningless quantity control.
-- Added canonical cart restoration so stale browser data cannot replace current
-  names, prices, or choices.
-- Removed raw technical errors from customer-facing order responses.
-- Repaired the no-photo mobile menu-card layout that had collapsed `Combo Kabob
-  Plate`, its description, price, and Add-to-cart action into narrow vertical
-  columns.
-- Removed unused videos and generated food concepts from the public deployment
-  bundle while preserving them in a recoverable archive.
+## Menu and image truth
 
-## Image truth
+- The owner-supplied menu checksum is locked in `MENU-SOURCE-LOCK.md`.
+- Automated comparison passes all 57 supplied names and supplied prices.
+- Ten unresolved facts are present in `ownerReviewNote` fields.
+- Five ambiguous fixed-price dishes, two priced-by-weight dishes, two missing-
+  price drinks and the advance-order whole lamb cannot be submitted as one-tap
+  orders.
+- All former brochure/marketplace dish thumbnails were removed from the public
+  asset directory. They remain recoverable through git history.
+- The website now uses only approved Latif Galerie food photography.
+- Because the gallery does not label exact dishes, photos are presented as
+  restaurant photography rather than attached to a guessed menu item.
+- Owner notes appear only with `?owner-review=1`; the normal customer view is
+  clean and keeps the affected dishes in a clear `Needs confirmation` state.
 
-Twelve customer-facing dish images are individually mapped:
+## Mobile verification — 390 × 844
 
-- Supplied, labeled menu crops: Bolani, Manto, Chapli Kabob.
-- Current named merchant-item images: Bodinjon Borani, Tikka Kabob, Chopan
-  Kabob, Shami Kabob, Chicken Kabob, Qabili Pallau, Muling Pallau, Afghan
-  Burger, and Baklava.
+Evidence:
 
-The detailed evidence chain is in the release audit's `image-provenance.md`.
-Full brochure pages, mixed plates, category images, and generated concepts are
-not presented as individual dishes.
+- `01-mobile-menu-owner-review.png`
+- `02-mobile-combo-confirmation.png`
+- `03-mobile-cart.png`
+- `04-mobile-checkout.png`
+- `05-mobile-customer-menu.png`
 
-## Customer-flow verification
+Verified:
 
-Browser-tested at 390 × 844, the reported 478-pixel CSS viewport, and 1440 ×
-1000:
+- The photo rail is swipeable, uses full uncropped image containment and has a
+  visible Latif credit.
+- The owner banner and item notes wrap without clipping.
+- All seven categories opened with exact counts: 5, 9, 16, 8, 7, 5 and 7.
+- Search maps `bologna` to Bolani and `palau` to Qabili and Muling Pallau.
+- Combo Kabob Plate exposes the owner question and uses call-to-confirm instead
+  of a false Add button.
+- Bolani requires a filling; Add is disabled before selection; Potato Bolani
+  adds at $14.99.
+- Cart, subtotal, mobile checkout, fields and acknowledgement are readable and
+  usable without broken columns or clipped controls.
+- Owner review shows the Clover activation note; normal customer mode does not.
 
-- Hero: real navigation logo only, readable food-led message, visible menu and
-  order actions.
-- Motion: the film pause/play control changes state correctly.
-- Menu: category counts, horizontal mobile categories, search, verified dish
-  thumbnails, text-only fallback cards, and fixed mobile actions remain usable.
-- Every one of the eight menu categories was opened at mobile width. All 65
-  category entries (including repeated popular dishes) retained a usable copy
-  column, horizontal price/action row, and zero horizontal card overflow.
-- Bolani: filling is required; Add is disabled until a choice is made; Potato
-  Bolani adds to the cart at $14.99.
-- Quail Kabob: the supplied name/description conflict is not hidden; the dialog
-  shows `Order by phone` and no quantity selector.
-- Cart: selected options, quantity controls, subtotal, and `Checkout here` are
-  present.
-- Checkout: name, mobile, optional email, pickup preference, notes,
-  acknowledgement, subtotal, and direct-order action are present.
-- The final end-to-end persistence check saved order `KK-260812-63FA` and found
-  the same order as `received` on the customer status page using the matching
-  mobile number.
-- Escape closes dialogs and focus returns to the underlying ordering surface.
-- Browser console: zero errors and zero warnings in the final desktop/mobile
-  session.
+## End-to-end direct-order verification
 
-## Automated verification
+- Local QA order `KK-260813-A348` was saved as one Potato Bolani at $14.99.
+- The customer received the same order number.
+- Status lookup with the matching phone returned `received` and the correct
+  subtotal.
+- Clover readiness returns `disabled`, 0 of 47 orderable dishes mapped, and all
+  five activation requirements missing.
+- Clover checkout returns HTTP 503 and cannot accept a partial or unauthorized
+  payment.
 
-- `npm run lint`: passed with zero errors and zero warnings.
-- `npm test`: passed all five tests.
-- Production build: passed for `/`, `/order`, `/kitchen`, `/api/orders`, and
-  `/api/kitchen/orders`.
-- Regression coverage locks all 57 supplied item names and prices, all active
-  image mappings, the no-photo mobile-card layout, direct-order boundaries,
-  server rendering, motion controls, and review-evidence boundaries.
+## Hero motion
 
-## Final browser captures
+- Video attributes: autoplay, muted, loop and inline playback are present.
+- There is no controls attribute and no pause/start interface.
+- During the browser check, the synchronized caption advanced from
+  `Chapli & chicken kabob` to `Lamb tikka & chicken`, confirming active motion.
+- Browser console had no errors or warnings; only normal local-development
+  connection and React information messages appeared.
 
-- `output/release-audit-2026-08-12/03-after-desktop-hero.png`
-- `output/release-audit-2026-08-12/04-menu-desktop.png`
-- `output/release-audit-2026-08-12/02-after-mobile-hero.png`
-- `output/release-audit-2026-08-12/12-mobile-navigation-fixed.png`
-- `output/release-audit-2026-08-12/15-combo-card-fixed-reported-width.png`
+## Printed-menu PDF
 
-## Production boundaries
+- Output: `output/pdf/Kunduz-Kabab-owner-review-menu.pdf`
+- Format: US Letter, 9 pages, 57 dishes.
+- All nine rendered pages were inspected at 110 DPI.
+- `pdftotext` found every one of the 57 dish names.
+- Ten `CONFIRM WITH AMON` notes are visible at the affected dishes.
+- The owner-review warning is repeated in the footer.
+- The temporary QR is visible and points to the owner-review website URL.
+- No clipped text, overlaps, missing pages or page overflow were found.
 
-The local customer experience is complete. Public launch still requires the
-restaurant to confirm production operations: the private kitchen credential,
-who monitors incoming orders, notification method, current tax/final-total
-handling, pickup policy, and cancellation/refund policy. These are owner and
-operations decisions, not unresolved UI defects.
+## Automated checks
+
+- Production build: passed.
+- Lint: passed with zero errors and warnings.
+- Source, rendered HTML and ordering boundary tests: passed.
+- GitHub Pages static export and asset tests: passed.
 
 ## Severity conclusion
 
-- P0: none.
-- P1: none.
-- P2: none.
+- P0 customer defects: none.
+- P1 customer defects: none.
+- P2 customer defects: none.
+- Owner decisions still required: documented, visible in owner review, and
+  safely blocked from live payment or false customer promises.
 
-Final result: passed.
+final result: passed

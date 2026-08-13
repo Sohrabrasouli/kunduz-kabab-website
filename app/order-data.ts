@@ -1,5 +1,4 @@
 import { menuSections, type MenuItem } from "./menu-data";
-import { sitePath } from "./site-path";
 
 export type ReviewSource = {
   label: string;
@@ -67,35 +66,10 @@ const sources = {
   },
 } satisfies Record<string, ReviewSource>;
 
-const dishImages: Record<string, string> = {
-  Bolani: sitePath("/images/dishes/verified/bolani-supplied-menu.jpg"),
-  Manto: sitePath("/images/dishes/verified/manto-supplied-menu.jpg"),
-  "Bodinjon Borani": sitePath("/images/dishes/verified/bodinjon-borani-live.jpg"),
-  "Tikka Kabob": sitePath("/images/dishes/verified/lamb-tikka-kabob-live.jpg"),
-  "Chopan Kabob": sitePath("/images/dishes/verified/chopan-kabob-live.jpg"),
-  "Shami Kabob": sitePath("/images/dishes/verified/shami-kabob-live.jpg"),
-  "Chicken Kabob": sitePath("/images/dishes/verified/chicken-kabob-live.jpg"),
-  "Chapli Kabob": sitePath("/images/dishes/verified/chapli-kabob-supplied-menu.jpg"),
-  "Qabili Pallau": sitePath("/images/dishes/verified/qabili-pallau-live.jpg"),
-  "Muling Pallau": sitePath("/images/dishes/verified/muling-pallau-live.jpg"),
-  "Afghan Burger": sitePath("/images/dishes/verified/afghan-burger-live.jpg"),
-  Baklava: sitePath("/images/dishes/verified/baklava-live.jpg"),
-};
-
-const dishImageAlts: Record<string, string> = {
-  Bolani: "Bolani flatbread from the supplied Kunduz Kabab menu",
-  Manto: "Manto dumplings from the supplied Kunduz Kabab menu",
-  "Bodinjon Borani": "Bodinjon Borani from the current Kunduz Kabab ordering menu",
-  "Tikka Kabob": "Lamb Tikka Kabob from the current Kunduz Kabab ordering menu",
-  "Chopan Kabob": "Chopan Kabob with rice from the current Kunduz Kabab ordering menu",
-  "Shami Kabob": "Shami Kabob with rice from the current Kunduz Kabab ordering menu",
-  "Chicken Kabob": "Chicken Kabob with rice from the current Kunduz Kabab ordering menu",
-  "Chapli Kabob": "Chapli Kabob with rice from the supplied Kunduz Kabab menu",
-  "Qabili Pallau": "Qabili Pallau from the current Kunduz Kabab ordering menu",
-  "Muling Pallau": "Muling Pallau from the current Kunduz Kabab ordering menu",
-  "Afghan Burger": "Afghan Burger from the current Kunduz Kabab ordering menu",
-  Baklava: "Baklava from the current Kunduz Kabab ordering menu",
-};
+// Amon asked that the customer menu use only Latif Galerie photography. The
+// gallery does not identify each photograph by dish, so no photograph is
+// attached to a named item until he confirms the exact mapping. Approved
+// gallery photographs are used at restaurant/category level instead.
 
 type EvidenceEntry = {
   restaurantIntro?: string;
@@ -141,7 +115,7 @@ const evidenceByDish: Record<string, EvidenceEntry> = {
   },
   "Chicken Kabob": {
     restaurantIntro:
-      "You selected Chicken Kabob: charbroiled marinated chicken with the familiar rice-and-salad plate. Kunduz recommends it as an easy first choice from the grill.",
+      "You selected Chicken Kabob: charbroiled marinated chicken with the familiar rice-and-salad plate. It is a straightforward grill choice when you want chicken, rice and salad.",
     guestSignal:
       "Chicken kabob appears in public favorites and current merchant ordering data, while broader review evidence consistently praises Kunduz’s kabobs.",
     evidence: [sources.doordash, sources.restaurantji, sources.restaurantguru],
@@ -237,9 +211,16 @@ const aliasesByDish: Record<string, string[]> = {
   "Tikka Kabob": ["lamb tikka", "kebab", "kabob"],
 };
 
-// The supplied menu names this item "Quail Kabob" but describes ground-beef
-// patties. Do not accept a direct order until Kunduz resolves that conflict.
-const requiresRestaurantConfirmation = new Set(["Quail Kabob"]);
+// These fixed-price items carry unresolved source conflicts or missing serving
+// details. Keep them visible, but do not accept a direct order until Kunduz
+// resolves the corresponding owner-review note.
+const requiresRestaurantConfirmation = new Set([
+  "Aush",
+  "Tikka Kabob",
+  "Combo Kabob Plate",
+  "Quail Kabob",
+  "Cheese Burger",
+]);
 
 export function dishId(name: string) {
   return name
@@ -274,8 +255,8 @@ export const orderMenuItems: OrderDish[] = menuSections.flatMap((section) =>
       sectionId: section.id,
       sectionLabel: section.label,
       sectionNote: section.note,
-      image: dishImages[item.name] ?? null,
-      imageAlt: dishImageAlts[item.name] ?? null,
+      image: null,
+      imageAlt: null,
       priceCents,
       orderable: priceCents !== null && !advanceOrder && !requiresCall,
       restaurantIntro: directEvidence?.restaurantIntro ?? defaultRestaurantIntro(item, section.label),

@@ -40,23 +40,43 @@ test("the customer menu matches all 57 owner-supplied text-menu names and prices
   assert.deepEqual(actual, expectedMenu);
 });
 
-test("every displayed dish image is individually mapped, local, and non-placeholder", async () => {
-  const orderData = await readFile(new URL("app/order-data.ts", root), "utf8");
-  const imagePaths = [...orderData.matchAll(/"(\/images\/dishes\/verified\/[^"]+)"/g)].map((match) => match[1]);
-  assert.equal(new Set(imagePaths).size, 12);
-  assert.doesNotMatch(orderData, /categoryImages|images\/menu\/menu-|visual ordering concept/i);
+test("menu photography uses only approved Latif gallery files without guessed dish labels", async () => {
+  const [orderData, page] = await Promise.all([
+    readFile(new URL("app/order-data.ts", root), "utf8"),
+    readFile(new URL("app/page.tsx", root), "utf8"),
+  ]);
+  const imagePaths = [...page.matchAll(/src:\s*"(\/images\/gallery\/zfc-[^"]+)"/g)].map((match) => match[1]);
+  assert.equal(new Set(imagePaths).size, 3);
+  assert.match(orderData, /image: null/);
+  assert.doesNotMatch(orderData, /images\/dishes\/verified|categoryImages|images\/menu\/menu-|visual ordering concept/i);
 
   for (const imagePath of new Set(imagePaths)) {
     const file = new URL(`public${imagePath}`, root);
     await access(file);
     const details = await stat(file);
-    assert.ok(details.size > 20_000, `${imagePath} is unexpectedly small`);
+    assert.ok(details.size > 200_000, `${imagePath} is unexpectedly small`);
   }
 });
 
 test("known ambiguous or priced-by-weight dishes cannot be submitted as one-tap orders", async () => {
   const orderData = await readFile(new URL("app/order-data.ts", root), "utf8");
-  assert.match(orderData, /requiresRestaurantConfirmation = new Set\(\["Quail Kabob"\]\)/);
+  for (const name of ["Aush", "Tikka Kabob", "Combo Kabob Plate", "Quail Kabob", "Cheese Burger"]) {
+    assert.match(orderData, new RegExp(`"${name}"`));
+  }
   assert.match(orderData, /price\.includes\("\/ lb"\)/);
   assert.match(orderData, /!advanceOrder && !requiresCall/);
+});
+
+test("unresolved owner facts and Clover activation remain explicit and locked", async () => {
+  const [menu, clover, mapping, ownerFacts] = await Promise.all([
+    readFile(new URL("app/menu-data.ts", root), "utf8"),
+    readFile(new URL("lib/clover.ts", root), "utf8"),
+    readFile(new URL("config/clover-menu-map.ts", root), "utf8"),
+    readFile(new URL("OWNER-FACTS-TO-CONFIRM.md", root), "utf8"),
+  ]);
+  assert.equal((menu.match(/ownerReviewNote:/g) ?? []).length, 10);
+  assert.match(clover, /readyForLivePayment: mode === "production" && missing\.length === 0/);
+  assert.match(mapping, /\[dish\.id, null\]/);
+  assert.match(ownerFacts, /Quail Kabob/);
+  assert.match(ownerFacts, /Indian Chai/);
 });

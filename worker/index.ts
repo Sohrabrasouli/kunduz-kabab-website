@@ -6,6 +6,12 @@ interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
   KUNDUZ_KITCHEN_PIN?: string;
+  CLOVER_MODE?: string;
+  CLOVER_MERCHANT_ID?: string;
+  CLOVER_PRIVATE_TOKEN?: string;
+  CLOVER_PUBLIC_ACCESS_KEY?: string;
+  CLOVER_PICKUP_ORDER_TYPE_ID?: string;
+  CLOVER_WEBHOOK_SECRET?: string;
   IMAGES: {
     input(stream: ReadableStream): {
       transform(options: Record<string, unknown>): {

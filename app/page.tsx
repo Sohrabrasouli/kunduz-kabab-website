@@ -25,6 +25,13 @@ import { sitePath } from "./site-path";
 const MAP_URL =
   "https://www.google.com/maps/dir/?api=1&destination=3399+Clayton+Rd%2C+Concord%2C+CA+94519";
 const PHONE_LINK = "tel:+19254710033";
+const OWNER_REVIEW_BUILD = process.env.NEXT_PUBLIC_OWNER_REVIEW_MODE === "true";
+
+const approvedMenuPhotography = [
+  { src: "/images/gallery/zfc-0076.jpg", position: "center" },
+  { src: "/images/gallery/zfc-0196.jpg", position: "center" },
+  { src: "/images/gallery/zfc-0202.jpg", position: "center" },
+] as const;
 
 const HERO_SCENE_SECONDS = 3;
 const HERO_SCENE_CROSSFADE_OFFSET = 0.45;
@@ -90,6 +97,7 @@ export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedDish, setSelectedDish] = useState<OrderDish | null>(null);
   const [openCartRequest, setOpenCartRequest] = useState(0);
+  const [ownerReviewMode, setOwnerReviewMode] = useState(OWNER_REVIEW_BUILD);
 
   const closeDish = useCallback(() => setSelectedDish(null), []);
   const openOrder = () => {
@@ -131,6 +139,15 @@ export default function Home() {
       window.removeEventListener("pointerdown", keepFilmMoving);
       window.removeEventListener("touchstart", keepFilmMoving);
     };
+  }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const revealReview = window.setTimeout(
+      () => setOwnerReviewMode(OWNER_REVIEW_BUILD || params.get("owner-review") === "1"),
+      0,
+    );
+    return () => window.clearTimeout(revealReview);
   }, []);
 
   const categoryItems = useMemo(() => {
@@ -287,6 +304,36 @@ export default function Home() {
             </div>
           </header>
 
+          <div className="menu-photo-rail" aria-label="Food photographed at Kunduz Kabab">
+            {approvedMenuPhotography.map((photo, index) => (
+              <figure key={photo.src}>
+                <Image
+                  src={sitePath(photo.src)}
+                  alt={index === 0 ? "Food photographed at Kunduz Kabab" : ""}
+                  fill
+                  sizes="(max-width: 760px) 86vw, 33vw"
+                  style={{ objectPosition: photo.position }}
+                />
+              </figure>
+            ))}
+            <p>Restaurant photography by Latif Galerie</p>
+          </div>
+
+          {ownerReviewMode ? (
+            <aside className="owner-review-banner" aria-label="Owner review notes">
+              <div>
+                <span>Owner review copy</span>
+                <strong>Ten menu facts and the exact dish-photo mapping still need Amon’s confirmation.</strong>
+              </div>
+              <div className="owner-review-copy">
+                <p>The final design is in place. Ambiguous dishes cannot be ordered with one tap, and Latif photographs are shown only as restaurant photography until the exact dish names are confirmed.</p>
+                <a href={sitePath("/downloads/Kunduz-Kabab-owner-review-menu.pdf")} target="_blank" rel="noreferrer">
+                  Download the 57-dish printed-menu proof <ArrowRight size={15} />
+                </a>
+              </div>
+            </aside>
+          ) : null}
+
           <div className="menu-shell">
             <div className="menu-browser">
               <div className="menu-toolbar">
@@ -333,24 +380,30 @@ export default function Home() {
                     <article className="compact-menu-item" key={`${item.sectionId}-${item.name}`}>
                       <button
                         type="button"
-                        className={`dish-menu-button ${item.image ? "" : "dish-menu-button-no-image"}`}
+                        className="dish-menu-button dish-menu-button-no-image"
                         onClick={() => setSelectedDish(item)}
                         aria-label={item.orderable ? `Order ${item.name}` : `View ${item.name} and call to order`}
                       >
-                        {item.image ? (
-                          <span className="menu-dish-thumb">
-                            <Image src={item.image} alt="" fill sizes="92px" />
-                          </span>
-                        ) : null}
                         <div className="menu-dish-copy">
                           <div className="menu-dish-title">
                             <h4>{item.name}</h4>
                             {item.native ? <span lang="fa" dir="rtl">{item.native}</span> : null}
                           </div>
                           {item.description ? <p>{item.description}</p> : null}
+                          {item.tags?.length ? (
+                            <div className="menu-dish-tags" aria-label="Dish details">
+                              {item.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                            </div>
+                          ) : null}
+                          {ownerReviewMode && item.ownerReviewNote ? (
+                            <div className="owner-card-note">
+                              <strong>Confirm with Amon</strong>
+                              <span>{item.ownerReviewNote}</span>
+                            </div>
+                          ) : null}
                           <footer>
                             <strong>{item.price}</strong>
-                            <span>{item.orderable ? "Add to cart" : "View & call"} <ArrowRight size={16} /></span>
+                            <span>{item.orderable ? "Choose & add" : "Needs confirmation"} <ArrowRight size={16} /></span>
                           </footer>
                         </div>
                       </button>
@@ -432,6 +485,7 @@ export default function Home() {
         selectedDish={selectedDish}
         onCloseDish={closeDish}
         openCartRequest={openCartRequest}
+        ownerReviewMode={ownerReviewMode}
       />
     </>
   );

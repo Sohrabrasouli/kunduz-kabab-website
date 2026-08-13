@@ -5,7 +5,6 @@ import {
   ArrowRight,
   CaretDown,
   Check,
-  CookingPot,
   Minus,
   Plus,
   Quotes,
@@ -13,7 +12,6 @@ import {
   Trash,
   X,
 } from "@phosphor-icons/react";
-import Image from "next/image";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { orderDishById, type OrderDish } from "../order-data";
 import { orderApiUrl } from "../order-api";
@@ -39,6 +37,7 @@ type Props = {
   selectedDish: OrderDish | null;
   onCloseDish: () => void;
   openCartRequest: number;
+  ownerReviewMode: boolean;
 };
 
 const CART_KEY = "kunduz-direct-order-v1";
@@ -96,11 +95,11 @@ function answerDishQuestion(dish: OrderDish, question: string) {
     );
   }
 
-  if (/first time|first visit|new to|should i choose|help me choose/.test(normalized)) {
+  if (/should i choose|help me choose|what should i get/.test(normalized)) {
     if (dish.guestSignal) {
-      return `For a first visit, Kunduz suggests choosing by what sounds best to you, then checking the guest evidence below. For ${dish.name}, guests report: ${dish.guestSignal}`;
+      return `Choose by the kind of meal you want, then use the linked guest evidence as a second check. For ${dish.name}, guests report: ${dish.guestSignal}`;
     }
-    return `For a first visit, Kunduz can explain ${dish.name}, but we do not have enough dish-specific public review evidence to call it a guest favorite yet.`;
+    return `Kunduz can explain ${dish.name}, but there is not enough dish-specific public review evidence to call it a guest favorite yet.`;
   }
 
   if (/spicy|heat|hot/.test(normalized)) {
@@ -149,6 +148,7 @@ export function OrderExperience({
   selectedDish,
   onCloseDish,
   openCartRequest,
+  ownerReviewMode,
 }: Props) {
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartHydrated, setCartHydrated] = useState(false);
@@ -424,16 +424,6 @@ export function OrderExperience({
               <X size={22} />
             </button>
 
-            {selectedDish.image ? (
-              <div className="dish-dialog-photo">
-                <Image src={selectedDish.image} alt={selectedDish.imageAlt ?? ""} fill priority sizes="(max-width: 760px) 100vw, 760px" />
-                <div>
-                  <span>Kunduz ordering</span>
-                  <CookingPot size={22} />
-                </div>
-              </div>
-            ) : null}
-
             <div className="dish-dialog-content">
               <header className="dish-dialog-heading">
                 <div>
@@ -454,6 +444,13 @@ export function OrderExperience({
               <p className="dish-order-description">
                 {selectedDish.description ?? selectedDish.restaurantIntro}
               </p>
+
+              {ownerReviewMode && selectedDish.ownerReviewNote ? (
+                <aside className="owner-inline-note" aria-label="Owner confirmation needed">
+                  <strong>Owner confirmation needed</strong>
+                  <p>{selectedDish.ownerReviewNote}</p>
+                </aside>
+              ) : null}
 
               {selectedDish.choices.map((choice) => (
                 <fieldset className="dish-choice" key={choice.id}>
@@ -696,7 +693,7 @@ export function OrderExperience({
               <ArrowLeft size={18} /> Review order
             </button>
             <header>
-              <p className="section-label">No third-party checkout</p>
+              <p className="section-label">Kunduz pickup</p>
               <h2 id="checkout-title">Pickup details</h2>
               <p>This order goes directly to Kunduz. Payment is collected at pickup.</p>
             </header>
@@ -705,6 +702,13 @@ export function OrderExperience({
               <strong>Pickup confirmation</strong>
               <p>Kunduz confirms availability, pickup timing and the final total. Payment is collected at the restaurant.</p>
             </div>
+
+            {ownerReviewMode ? (
+              <div className="owner-inline-note owner-inline-note-checkout">
+                <strong>Payment connection pending</strong>
+                <p>Cash at pickup is ready for review. Card, Apple Pay and Google Pay switch on only after Amon authorizes the restaurant’s Clover account and confirms tax, refunds and kitchen routing.</p>
+              </div>
+            ) : null}
 
             <form onSubmit={submitOrder} className="checkout-form">
               <label>
