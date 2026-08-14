@@ -15,8 +15,10 @@ test("GitHub Pages export keeps the restaurant assets and order journey", async 
 
   assert.match(home, new RegExp(`${basePath}/_next/static/`));
   assert.match(home, new RegExp(`${basePath}/videos/kunduz-table-film-mobile\\.mp4`));
-  assert.match(home, new RegExp(`${basePath}/images/gallery/zfc-0076\\.jpg`));
-  assert.match(home, /Restaurant photography by Latif Galerie/);
+  assert.match(home, new RegExp(`${basePath}/images/aman-menu/bolani\\.jpg`));
+  assert.match(home, new RegExp(`${basePath}/images/aman-menu/qabili-pallau\\.jpg`));
+  assert.match(home, /Kunduz Kabab Bolani with yogurt/);
+  assert.match(home, /See the plate\. Read what it is\. Order without guessing\./);
   assert.doesNotMatch(home, /images\/dishes\/verified/);
   assert.match(home, /Afghan restaurant in Concord\./);
   assert.match(order, /Check your order/);
@@ -38,6 +40,9 @@ test("GitHub Pages export keeps the restaurant assets and order journey", async 
     access(new URL(".github-pages/_next/static", root)),
     access(new URL(".github-pages/favicon.png", root)),
     access(new URL(".github-pages/videos/kunduz-table-film-desktop.mp4", root)),
+    access(new URL(".github-pages/images/aman-menu/bolani.jpg", root)),
+    access(new URL(".github-pages/images/aman-menu/kunduz-combo-plate.jpg", root)),
+    access(new URL(".github-pages/images/aman-menu/qabili-pallau.jpg", root)),
     access(new URL(".github-pages/downloads/Kunduz-Kabab-owner-review-menu.pdf", root)),
   ]);
 });

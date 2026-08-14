@@ -14,7 +14,7 @@ direct pickup-order journey without sending customers to a marketplace.
 
 - browse the real 57-dish supplied menu by category or search
 - search common spellings such as `bologna`, `palau`, `palaw` and `kabob`
-- see only approved Latif Galerie restaurant photography, never a guessed dish photo
+- see verified Aman-approved dish photography when the plate match is confirmed, never a guessed dish photo
 - open any dish in an order-first Kunduz Kabab panel
 - read the supplied description and price, choose required options, and keep the Add-to-cart control visible
 - see grounded public-review evidence with links when evidence exists
@@ -66,11 +66,11 @@ The complete decision list is in `OWNER-FACTS-TO-CONFIRM.md`.
 
 - Public review links are stored with the dishes they support. The site does
   not turn review summaries into invented quotations.
-- Approved Latif Galerie photography is the only food photography in the public
+- Aman-approved Kunduz photography is the only food photography in the public
   build.
-- The gallery does not label exact dishes, so the website presents those images
-  as restaurant photography and keeps every dish row intentionally text-led
-  until Amon confirms the exact original file-to-dish map.
+- Twenty-three exact dish-photo matches are shown in the menu. Every remaining
+  dish keeps a clear photo-confirmation state rather than borrowing or
+  relabeling another plate.
 
 ## Clover payment boundary
 

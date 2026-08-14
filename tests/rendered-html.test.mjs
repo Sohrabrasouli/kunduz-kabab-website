@@ -24,15 +24,17 @@ test("server-renders the direct-order Kunduz restaurant website", async () => {
   const html = await response.text();
   assert.match(html, /<title>Kunduz Kabab \| Afghan Restaurant in Concord, CA<\/title>/i);
   assert.match(html, /Afghan restaurant in Concord\./);
-  assert.match(html, /Lamb &amp; chicken kabobs/);
-  assert.match(html, /Charbroiled skewers served with plain rice and fresh salad/);
+  assert.match(html, /The Kunduz table/);
+  assert.match(html, /Kabobs, rice, soup, Manto and shared plates/);
   assert.match(html, /View menu/);
   assert.match(html, /<h2 id="menu-title">Menu<\/h2>/);
-  assert.match(html, /Choose a dish\. Make it yours\. Add it to your order\./);
+  assert.match(html, /See the plate\. Read what it is\. Order without guessing\./);
   assert.match(html, /Pickup at 3399 Clayton Rd\. Payment is collected at the restaurant\./);
-  assert.match(html, /Popular dishes/);
+  assert.match(html, /A good place to begin/);
   assert.match(html, /Order Bolani/);
-  assert.match(html, /Choose &amp; add/);
+  assert.match(html, /Kunduz Kabab Bolani with yogurt/);
+  assert.match(html, /Crisp Afghan flatbread filled with your choice/);
+  assert.match(html, />Order</);
   assert.match(html, /View your order/);
   assert.match(html, /3399 Clayton Rd/);
   assert.match(html, /\(925\) 471-0033/);
@@ -74,17 +76,18 @@ test("keeps motion, menu, review evidence and direct-order boundaries", async ()
   assert.doesNotMatch(page, /motion-button|Pause background film|Play background film|toggleMotion/);
   assert.match(page, /onTimeUpdate/);
   assert.match(page, /heroScenes\[activeHeroScene\]/);
-  assert.match(page, /Shami & chicken kabob/);
+  assert.match(page, /The Kunduz table/);
   assert.match(page, /Call with the date, time, guest count/);
   assert.doesNotMatch(page, /hero-order-orb|Explore \{totalDishes\} dishes/);
   assert.doesNotMatch(page, /order\.online|ORDER_URL/);
   assert.match(page, /setSelectedDish\(item\)/);
   assert.match(page, /Kunduz-Kabab-owner-review-menu\.pdf/);
-  assert.doesNotMatch(page, /className="menu-photo"/);
+  assert.match(page, /menu-dish-photo-pending/);
   assert.match(page, /OrderExperience/);
   assert.match(orderData, /Bolani: \["bologna"/);
   assert.match(orderData, /Public review evidence|sources\.restaurantji/);
-  assert.match(orderData, /image: null/);
+  assert.match(orderData, /approvedDishPhotos/);
+  assert.match(orderData, /images\/aman-menu\/bolani\.jpg/);
   assert.doesNotMatch(orderData, /images\/dishes\/verified|categoryImages|images\/menu\/menu-|conversation\.jpg/);
   assert.match(orderData, /orderable: priceCents !== null/);
   assert.match(orderExperience, /Kunduz pickup/);
@@ -117,10 +120,8 @@ test("keeps motion, menu, review evidence and direct-order boundaries", async ()
   assert.doesNotMatch(styles, /\.motion-button/);
   assert.doesNotMatch(styles, /\.hero-film\s*\{\s*visibility:\s*hidden/);
   assert.match(styles, /:focus-visible/);
-  assert.match(
-    styles,
-    /@media \(max-width: 560px\)[\s\S]*?\.dish-menu-button-no-image\s*\{\s*grid-template-columns:\s*minmax\(0, 1fr\);\s*\}/,
-  );
+  assert.match(styles, /@media \(max-width: 560px\)[\s\S]*?grid-template-columns:\s*108px minmax\(0, 1fr\)/);
+  assert.match(styles, /\.menu-dish-photo img[\s\S]*?object-fit:\s*contain/);
   assert.match(styles, /\.dish-dialog/);
   assert.match(styles, /\.checkout-dialog/);
   assert.match(packageJson, /@phosphor-icons\/react/);

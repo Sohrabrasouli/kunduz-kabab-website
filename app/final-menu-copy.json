@@ -1,0 +1,230 @@
+{
+  "Bolani": {
+    "description": "Crisp Afghan flatbread filled with your choice of leek, potato, pumpkin or herbs—made for tearing, dipping and sharing.",
+    "served_with": "Kunduz recommends: begin here, with yogurt and chutney for dipping."
+  },
+  "Manto": {
+    "description": "Soft beef-and-onion dumplings finished with yogurt and chana dahl sauce—a warm, savory plate for the center of the table.",
+    "served_with": "Kunduz recommends: share it first, then follow with kabob or rice."
+  },
+  "Aushak": {
+    "description": "Leek-and-onion dumplings topped with yogurt and chana dahl sauce; a softer, vegetable-filled way to begin.",
+    "served_with": "Kunduz recommends: choose this when the table wants a vegetarian starter."
+  },
+  "Yogurt / Maust": {
+    "description": "Our house-made yogurt is cool, simple and especially welcome beside warm rice, grilled meat or a spicy bite.",
+    "served_with": "Kunduz recommends: add one for the table to share."
+  },
+  "Uzbek Naan": {
+    "description": "Round Uzbek-style bread baked for pulling apart at the table and gathering every last spoonful of sauce.",
+    "served_with": "Kunduz recommends: order it with Chainaki or either Karahi."
+  },
+  "Bodinjon Borani": {
+    "description": "Roasted eggplant with garlic yogurt and dry mint, served with white rice—a gentle, comforting plate with plenty of sauce.",
+    "served_with": "Kunduz recommends: share it beside kabob, or enjoy it as your main."
+  },
+  "Squash Kado Borani": {
+    "description": "Roasted squash with garlic yogurt and dry mint, served with white rice for a soft, savory-sweet vegetable plate.",
+    "served_with": "Kunduz recommends: pair it with a charcoal-grilled kabob."
+  },
+  "Aush": {
+    "description": "A warm Afghan noodle-and-vegetable soup finished with house-made yogurt—the comforting bowl we suggest when you want to settle in.",
+    "served_with": "Please ask whether today’s Aush includes ground beef."
+  },
+  "Samosa": {
+    "description": "A crisp pastry filled with potato, chickpeas and herbs; easy to pass around while the rest of the table is coming.",
+    "served_with": "Kunduz recommends: dip it in the yogurt and chutney served alongside."
+  },
+  "Chicken Vegetable Soup": {
+    "description": "A light chicken soup with carrots, chickpeas and coriander—simple, warm and easy to enjoy before a fuller plate.",
+    "served_with": "Kunduz recommends: start here when you want something light."
+  },
+  "Italian Salad": {
+    "description": "Lettuce and mesclun with tomato, pepperoncini, cucumber and Italian dressing for a fresh, crisp break between richer dishes.",
+    "served_with": "Kunduz recommends: add it to a shared grill or rice table."
+  },
+  "Fruit Salad": {
+    "description": "Fresh fruit with house cream and honey—a cool, lightly sweet plate that works before dessert or on its own.",
+    "served_with": "Kunduz recommends: share it after a charcoal-grilled meal."
+  },
+  "Shoor Nakhud": {
+    "description": "Garbanzo beans and sliced potatoes topped with our green sauce; a bright, tangy Afghan snack with real substance.",
+    "served_with": "Kunduz recommends: enjoy it as a small plate before the grill."
+  },
+  "Korma-E-Lobeya": {
+    "description": "Afghan-style red beans cooked with garlic, tomato and onion—a warming vegetable dish that belongs beside bread or rice.",
+    "served_with": "Kunduz recommends: scoop it up with naan or add it beside rice."
+  },
+  "Tikka Kabob": {
+    "description": "Charbroiled lamb pieces with our house seasoning; choose this when you want the direct taste of lamb and the grill.",
+    "served_with": "Kunduz recommends: enjoy the complete plate with salad, plain rice and tea."
+  },
+  "Combo Kabob Plate": {
+    "description": "A two-kabob plate built your way from Chapli, Tikka, Chicken, Lamb Chops or Shami—ideal when one choice is not enough.",
+    "served_with": "Kunduz recommends: combine one ground kabob with one tender-cut kabob."
+  },
+  "Chopan Kabob": {
+    "description": "Bone-in lamb charbroiled with our house seasoning; a hearty, hands-on choice for guests who enjoy lamb close to the bone.",
+    "served_with": "Kunduz recommends: enjoy it with the salad, plain rice and tea."
+  },
+  "Chainaki": {
+    "description": "Lamb, onion, tomato and vegetables slowly cooked in a clay teapot; deep, warming comfort meant to be eaten unhurriedly.",
+    "served_with": "Kunduz recommends: add Uzbek Naan and use it to gather the broth."
+  },
+  "Lamb Chops": {
+    "description": "Bone-in lamb chops charbroiled with our house seasoning—a richer grill plate for the person who came specifically for lamb.",
+    "served_with": "Kunduz recommends: complete the plate with salad, plain rice and tea."
+  },
+  "Shami Kabob": {
+    "description": "Long kabobs of seasoned ground beef, charbroiled over the grill; familiar, satisfying and easy to pair with the whole table.",
+    "served_with": "Kunduz recommends: enjoy it with the salad, plain rice and tea."
+  },
+  "Liver Kabob": {
+    "description": "Lamb liver seasoned in the Kunduz style and cooked over the charcoal grill for guests who enjoy a deeper, distinctive flavor.",
+    "served_with": "Kunduz recommends: enjoy it with the salad, plain rice and tea."
+  },
+  "Fish Kabob": {
+    "description": "Fresh fish charbroiled with our house seasoning; a lighter grill choice that still brings the flavor of the fire.",
+    "served_with": "Kunduz recommends: enjoy it with the salad, plain rice and tea."
+  },
+  "Chicken Kabob": {
+    "description": "Marinated chicken breast charbroiled until browned at the edges; a straightforward favorite when you want chicken, rice and salad.",
+    "served_with": "Kunduz recommends: enjoy the complete plate with salad, plain rice and tea."
+  },
+  "Whole Chicken Kabob": {
+    "description": "A whole marinated chicken charbroiled until deeply browned—a generous grill choice for sharing or for a very hungry guest.",
+    "served_with": "Kunduz recommends: bring it to the table with the fries served alongside."
+  },
+  "Fried Fish": {
+    "description": "A whole fish fried with Afghan and Pakistani seasonings and herbs; crisp, generous and best enjoyed while it is hot.",
+    "served_with": "Kunduz recommends: order it for the table and share from the center."
+  },
+  "Chapli Kabob": {
+    "description": "Broad ground-beef patties with a browned, savory crust and a deeper spice profile than a skewer kabob.",
+    "served_with": "Kunduz recommends: enjoy it with the salad, plain rice and tea."
+  },
+  "Quail Kabob": {
+    "description": "A small, distinctive grill choice whose preparation may change; our team will explain today’s version before you order.",
+    "served_with": "Kunduz recommends: ask how today’s Quail Kabob is served."
+  },
+  "Vegetable Kabob": {
+    "description": "Zucchini, squash, mushrooms, onion, tomato and bell pepper charbroiled with house seasoning for a colorful vegetable grill plate.",
+    "served_with": "Kunduz recommends: enjoy it with the salad, plain rice and tea."
+  },
+  "Whole Lamb Kabob": {
+    "description": "A whole lamb roasted with our house seasoning for a large gathering—the kind of centerpiece that needs planning with the kitchen.",
+    "served_with": "Advance order: please ask about price, serving size and preparation time."
+  },
+  "Kunduz Combo Plate": {
+    "description": "A large assortment of kabobs with rice and salad, built to place in the center and let everyone share.",
+    "served_with": "Kunduz recommends: choose this for a table of 4–7 people."
+  },
+  "Qabili Pallau": {
+    "description": "Fragrant basmati rice with carrots, raisins, sesame oil and marinated lamb—one of the Kunduz plates guests mention most often.",
+    "served_with": "Kunduz recommends: enjoy it with Afghan salad, bread and tea."
+  },
+  "Muling Pallau": {
+    "description": "Basmati rice with carrots and raisins, centered on a generous lamb or beef shank for a fuller, slow-cooked meal.",
+    "served_with": "Kunduz recommends: enjoy it with Afghan salad, bread and tea."
+  },
+  "Pacha Pallau": {
+    "description": "Basmati rice with cow foot, carrots and raisins—a traditional plate for guests who already know and enjoy this cut.",
+    "served_with": "Kunduz recommends: enjoy it with Afghan salad, bread and tea."
+  },
+  "Uzbek Plov": {
+    "description": "Basmati rice with carrots, raisins, chickpeas and marinated lamb; choose it when you want chickpeas in your rice specialty.",
+    "served_with": "Kunduz recommends: enjoy it with Afghan salad, bread and tea."
+  },
+  "Chicken Biryani": {
+    "description": "Chicken, rice and aromatics steamed together so the flavor runs through the whole plate, not only the meat.",
+    "served_with": "Kunduz recommends: enjoy it with Afghan salad, bread and tea."
+  },
+  "Lamb Dashi": {
+    "description": "Bone-in lamb gently steamed with garlic and onion—a simple, traditional choice that keeps the attention on the meat.",
+    "served_with": "Kunduz recommends: enjoy it with Afghan salad, bread and tea."
+  },
+  "Lamb / Mutton Shinwari Karahi": {
+    "description": "Bone-in lamb cooked with tomato, green pepper, garlic, ginger and cilantro; a bubbling, shareable dish sold by the pound.",
+    "served_with": "Kunduz recommends: add naan and order enough for the table."
+  },
+  "Chicken Shinwari Karahi": {
+    "description": "Bone-in chicken cooked with tomato, green pepper, garlic, ginger and cilantro; a lighter Karahi, sold by the pound.",
+    "served_with": "Kunduz recommends: add naan and order enough for the table."
+  },
+  "Beef Burger": {
+    "description": "Ground beef with lettuce, cheese, pickles, tomato, onion and white sauce on a toasted bun—a familiar, casual choice.",
+    "served_with": "Kunduz recommends: choose this when you want the menu kept simple."
+  },
+  "Double Beef Burger": {
+    "description": "Two beef patties with lettuce, cheese, pickles, tomato, onion and white sauce on a toasted bun for a bigger appetite.",
+    "served_with": "Kunduz recommends: choose the double when one patty will not do."
+  },
+  "Cheese Burger": {
+    "description": "A toasted burger with lettuce, cheese, pickles, tomato, onion and white sauce; the patty still needs the restaurant’s confirmation.",
+    "served_with": "Served with fries; please ask which patty is included."
+  },
+  "Turkish Wrap": {
+    "description": "Chicken, Shami or lamb kabob wrapped in tandoori bread with fries, tomato, lettuce, onion and chutney.",
+    "served_with": "Kunduz recommends: pick your favorite kabob and take the whole meal in one wrap."
+  },
+  "Afghan Burger": {
+    "description": "Sausage, fries, egg, tomato, onion and chutney wrapped in fresh tandoori bread—a loaded Afghan street-style favorite.",
+    "served_with": "Kunduz recommends: choose this when you want something casual and filling."
+  },
+  "Buffalo Chicken Wings": {
+    "description": "Six chicken wings prepared house-hot or crispy; a familiar plate to share before burgers, wraps or the grill.",
+    "served_with": "Kunduz recommends: choose house-hot for heat or crispy for crunch."
+  },
+  "Fries": {
+    "description": "A simple side of fries for the table, a burger or anyone who wants something crisp alongside the meal.",
+    "served_with": "Kunduz recommends: add them to a wrap or casual plate."
+  },
+  "Firni": {
+    "description": "Cool Afghan milk pudding topped with ground pistachios; smooth, gentle and just sweet enough after a full meal.",
+    "served_with": "Kunduz recommends: finish with Firni when you want a lighter dessert."
+  },
+  "Sheer Yakh": {
+    "description": "Afghan-style ice cream served in the flavors available today—a cool, celebratory finish for the whole table.",
+    "served_with": "Kunduz recommends: ask about today’s flavors before choosing."
+  },
+  "Sheer Yakh Jhala": {
+    "description": "Afghan ice cream with rice noodles, shaved ice and syrup; layered, cold and made for a more playful finish.",
+    "served_with": "Kunduz recommends: choose Jhala when you want more texture than ice cream alone."
+  },
+  "Baklava": {
+    "description": "Crisp Turkish pastry filled with nuts; a small, rich sweet that is easy to pass around the table.",
+    "served_with": "Kunduz recommends: enjoy it slowly with hot tea."
+  },
+  "Culcha": {
+    "description": "Our house cookie made with wheat flour, butter, cardamom and walnut—a warmly spiced bite for the end of the meal.",
+    "served_with": "Kunduz recommends: pair it with black, green or saffron tea."
+  },
+  "Tea": {
+    "description": "Freshly brewed black, green or saffron tea; the warm, unhurried way we like to bring a Kunduz meal to a close.",
+    "served_with": "Kunduz recommends: choose your tea and stay a little longer."
+  },
+  "Indian Chai": {
+    "description": "Milk tea finished with a rich cream topping; warmer, sweeter and fuller than a simple cup of tea.",
+    "served_with": "Kunduz recommends: enjoy it with Baklava or Culcha."
+  },
+  "Yogurt Drink": {
+    "description": "A cool, savory yogurt drink that refreshes the palate between bites of rice and charcoal-grilled meat.",
+    "served_with": "Kunduz recommends: pair it with Tikka, Chapli or Shami Kabob."
+  },
+  "Carrot Fresh Juice": {
+    "description": "Fresh carrot juice for a clean, naturally sweet drink beside lunch or a lighter plate.",
+    "served_with": "Kunduz recommends: choose it when you want something fresh and simple."
+  },
+  "Pomegranate Fresh Juice": {
+    "description": "Fresh pomegranate juice with a bright, tart-sweet character that stands up well beside a rich meal.",
+    "served_with": "Kunduz recommends: pair it with rice or a charcoal-grilled plate."
+  },
+  "Mango Fresh Juice": {
+    "description": "Mango blended with milk, date, walnut, almond and cream—a rich drink that can feel almost like dessert.",
+    "served_with": "Kunduz recommends: choose it after the meal or as a sweet treat."
+  },
+  "Banana Fresh Juice": {
+    "description": "Banana blended with milk, date, walnut, almond and cream; smooth, filling and closer to a dessert drink.",
+    "served_with": "Kunduz recommends: enjoy it after the meal rather than beside the grill."
+  }
+}

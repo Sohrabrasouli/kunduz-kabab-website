@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Build calm, silent hero films from approved Kunduz food photography."""
+"""Build calm, silent hero films from Aman-approved Kunduz photography."""
 
 from __future__ import annotations
 
-import os
 import subprocess
 from pathlib import Path
 
-from PIL import Image, ImageEnhance, ImageOps
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
 try:
     import imageio_ffmpeg
@@ -20,23 +19,62 @@ except ImportError as exc:  # pragma: no cover - operator guidance
 
 ROOT = Path(__file__).resolve().parents[1]
 GALLERY = ROOT / "public" / "images" / "gallery"
+HERO_SCENES = ROOT / "public" / "images" / "hero-scenes"
 VIDEO_DIR = ROOT / "public" / "videos"
-FPS = 24
+FPS = 30
 SEGMENT_SECONDS = 3
-FADE_SECONDS = 0.9
+FADE_SECONDS = 0.95
 
 
-def prepare_frame(path: Path, size: tuple[int, int], centering: tuple[float, float]) -> Image.Image:
+def finish_color(frame: Image.Image) -> Image.Image:
+    frame = ImageEnhance.Color(frame).enhance(1.04)
+    frame = ImageEnhance.Contrast(frame).enhance(1.035)
+    return ImageEnhance.Brightness(frame).enhance(0.94)
+
+
+def prepare_base(
+    path: Path,
+    size: tuple[int, int],
+    centering: tuple[float, float],
+    portrait_composite: bool,
+) -> Image.Image:
+    base_size = size
     with Image.open(path) as source:
-        frame = ImageOps.fit(
-            source.convert("RGB"),
-            size,
+        source = source.convert("RGB")
+        background = ImageOps.fit(
+            source,
+            base_size,
             method=Image.Resampling.LANCZOS,
             centering=centering,
         )
-    frame = ImageEnhance.Color(frame).enhance(1.05)
-    frame = ImageEnhance.Contrast(frame).enhance(1.04)
-    return ImageEnhance.Brightness(frame).enhance(0.92)
+
+        if not portrait_composite:
+            return finish_color(background)
+
+        background = background.filter(ImageFilter.GaussianBlur(radius=28))
+        background = ImageEnhance.Brightness(background).enhance(0.72)
+        foreground = ImageOps.contain(
+            source,
+            (round(base_size[0] * 0.94), round(base_size[1] * 0.72)),
+            method=Image.Resampling.LANCZOS,
+        )
+        left = (base_size[0] - foreground.width) // 2
+        top = (base_size[1] - foreground.height) // 2
+        mask = Image.new("L", foreground.size, 0)
+        mask_draw = ImageDraw.Draw(mask)
+        feather = max(20, round(min(foreground.size) * 0.035))
+        mask_draw.rounded_rectangle(
+            (feather, feather, foreground.width - feather, foreground.height - feather),
+            radius=feather,
+            fill=255,
+        )
+        mask = mask.filter(ImageFilter.GaussianBlur(radius=feather))
+        background.paste(foreground, (left, top), mask)
+        return finish_color(background)
+
+
+def smoothstep(position: float) -> float:
+    return position * position * (3 - 2 * position)
 
 
 def build_film(
@@ -45,11 +83,21 @@ def build_film(
     size: tuple[int, int],
     bitrate: str,
     sources: list[tuple[str, tuple[float, float]]],
+    portrait_composite: bool = False,
 ) -> None:
-    frames = [prepare_frame(GALLERY / name, size, centering) for name, centering in sources]
+    frames = [
+        prepare_base(HERO_SCENES / name, size, centering, portrait_composite)
+        for name, centering in sources
+    ]
     output = VIDEO_DIR / filename
     poster = GALLERY / poster_name
-    frames[0].save(poster, "JPEG", quality=88, optimize=True, progressive=True)
+    frames[0].save(
+        poster,
+        "JPEG",
+        quality=90,
+        optimize=True,
+        progressive=True,
+    )
 
     command = [
         imageio_ffmpeg.get_ffmpeg_exe(),
@@ -93,14 +141,16 @@ def build_film(
 
     try:
         for index, current in enumerate(frames):
-            following = frames[(index + 1) % len(frames)]
+            following_index = (index + 1) % len(frames)
+            following = frames[following_index]
             for frame_index in range(segment_frames):
+                rendered = current
                 if frame_index < segment_frames - fade_frames:
-                    rendered = current
+                    pass
                 else:
                     blend_position = frame_index - (segment_frames - fade_frames)
-                    blend = (blend_position + 1) / fade_frames
-                    rendered = Image.blend(current, following, blend)
+                    blend = smoothstep((blend_position + 1) / fade_frames)
+                    rendered = Image.blend(rendered, following, blend)
                 process.stdin.write(rendered.tobytes())
     finally:
         process.stdin.close()
@@ -118,12 +168,12 @@ def main() -> None:
         (1920, 1080),
         "2600k",
         [
-            ("zfc-0202.jpg", (0.50, 0.50)),
-            ("cover.jpg", (0.50, 0.43)),
-            ("zfc-0076.jpg", (0.50, 0.52)),
-            ("zfc-0237.jpg", (0.50, 0.48)),
-            ("zfc-0222.jpg", (0.50, 0.46)),
-            ("zfc-0196.jpg", (0.50, 0.50)),
+            ("01-kunduz-table.jpg", (0.50, 0.50)),
+            ("02-kunduz-combo.jpg", (0.50, 0.52)),
+            ("03-muling-pallau.jpg", (0.50, 0.55)),
+            ("04-bolani.jpg", (0.50, 0.50)),
+            ("05-tikka-kabob.jpg", (0.50, 0.50)),
+            ("06-manto.jpg", (0.50, 0.50)),
         ],
     )
 
@@ -133,13 +183,14 @@ def main() -> None:
         (1080, 1350),
         "1550k",
         [
-            ("zfc-0202.jpg", (0.56, 0.50)),
-            ("cover.jpg", (0.50, 0.40)),
-            ("zfc-0076.jpg", (0.55, 0.52)),
-            ("zfc-0237.jpg", (0.50, 0.45)),
-            ("zfc-0222.jpg", (0.50, 0.43)),
-            ("zfc-0196.jpg", (0.50, 0.50)),
+            ("01-kunduz-table.jpg", (0.52, 0.50)),
+            ("02-kunduz-combo.jpg", (0.50, 0.52)),
+            ("03-muling-pallau.jpg", (0.50, 0.52)),
+            ("04-bolani.jpg", (0.50, 0.50)),
+            ("05-tikka-kabob.jpg", (0.50, 0.50)),
+            ("06-manto.jpg", (0.50, 0.50)),
         ],
+        portrait_composite=True,
     )
 
 
