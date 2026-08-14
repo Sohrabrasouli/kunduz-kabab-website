@@ -12,10 +12,12 @@ import {
   Trash,
   X,
 } from "@phosphor-icons/react";
+import Image from "next/image";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { orderDishById, type OrderDish } from "../order-data";
 import { orderApiUrl } from "../order-api";
 import { readJsonResponse } from "../response-json";
+import { sitePath } from "../site-path";
 
 type CartLine = {
   lineId: string;
@@ -414,6 +416,19 @@ export function OrderExperience({
             aria-modal="true"
             aria-labelledby="dish-dialog-title"
           >
+            {selectedDish.image ? (
+              <div className="dish-dialog-photo">
+                <Image
+                  src={sitePath(selectedDish.image)}
+                  alt={selectedDish.imageAlt ?? ""}
+                  fill
+                  sizes="(max-width: 760px) 100vw, 760px"
+                  style={{ objectPosition: selectedDish.imagePosition }}
+                />
+                <div>Photographed at Kunduz Kabab</div>
+              </div>
+            ) : null}
+
             <button
               ref={closeButtonRef}
               type="button"
@@ -444,6 +459,10 @@ export function OrderExperience({
               <p className="dish-order-description">
                 {selectedDish.description ?? selectedDish.restaurantIntro}
               </p>
+
+              {selectedDish.recommendation ? (
+                <p className="dish-order-recommendation">{selectedDish.recommendation}</p>
+              ) : null}
 
               {ownerReviewMode && selectedDish.ownerReviewNote ? (
                 <aside className="owner-inline-note" aria-label="Owner confirmation needed">

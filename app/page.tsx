@@ -27,46 +27,40 @@ const MAP_URL =
 const PHONE_LINK = "tel:+19254710033";
 const OWNER_REVIEW_BUILD = process.env.NEXT_PUBLIC_OWNER_REVIEW_MODE === "true";
 
-const approvedMenuPhotography = [
-  { src: "/images/gallery/zfc-0076.jpg", position: "center" },
-  { src: "/images/gallery/zfc-0196.jpg", position: "center" },
-  { src: "/images/gallery/zfc-0202.jpg", position: "center" },
-] as const;
-
 const HERO_SCENE_SECONDS = 3;
-const HERO_SCENE_CROSSFADE_OFFSET = 0.45;
+const HERO_SCENE_CROSSFADE_OFFSET = 0.48;
 
 const heroScenes = [
   {
-    title: "Lamb & chicken kabobs",
-    description: "Charbroiled skewers served with plain rice and fresh salad.",
+    title: "The Kunduz table",
+    description: "Kabobs, rice, soup, Manto and shared plates—served together.",
+  },
+  {
+    title: "Kunduz Combo Plate",
+    description: "Rice and assorted kabobs, built for a table of four to seven.",
+  },
+  {
+    title: "Muling Pallau",
+    description: "Basmati rice with carrots, raisins and a generous whole shank.",
   },
   {
     title: "Bolani",
-    description: "Stuffed flatbread with leeks, potato or pumpkin, served with yogurt and chutney.",
+    description: "Crisp stuffed Afghan flatbread, served with yogurt and chutney.",
   },
   {
-    title: "Chapli & chicken kabob",
-    description: "Seasoned ground beef patties and marinated chicken with rice and salad.",
+    title: "Tikka Kabob",
+    description: "Lamb shish charbroiled over the grill with Kunduz seasoning.",
   },
   {
-    title: "Lamb tikka & chicken",
-    description: "Lamb shish and marinated chicken, charbroiled with house seasoning.",
-  },
-  {
-    title: "A mixed grill plate",
-    description: "Lamb and chicken kabobs laid over rice with salad alongside.",
-  },
-  {
-    title: "Shami & chicken kabob",
-    description: "Seasoned ground beef and chicken breast, charbroiled with rice and salad.",
+    title: "Manto",
+    description: "Beef dumplings finished with yogurt and chana dahl sauce.",
   },
 ] as const;
 
 const popularDishNames = [
   "Bolani",
   "Manto",
-  "Combo Kabob Plate",
+  "Chopan Kabob",
   "Chicken Kabob",
   "Chapli Kabob",
   "Qabili Pallau",
@@ -75,13 +69,48 @@ const popularDishNames = [
 ];
 
 const shortCategoryLabels: Record<string, string> = {
-  appetizers: "Appetizers",
-  "vegetables-soups-salads": "Veg & soups",
-  kabobs: "Kabobs",
+  appetizers: "To begin",
+  "vegetables-soups-salads": "Soups & vegetables",
+  kabobs: "From the grill",
   rice: "Rice",
   "burgers-wraps": "Burgers & wraps",
   dessert: "Dessert",
   drinks: "Drinks",
+};
+
+const categoryGuidance: Record<string, { title: string; description: string }> = {
+  popular: {
+    title: "A good place to begin",
+    description: "Bolani to share, Qabili Pallau for the classic rice plate, or a charcoal-grilled kabob.",
+  },
+  appetizers: {
+    title: "To begin",
+    description: "Bolani is the crisp, shareable start. Manto is softer, richer and finished with sauce.",
+  },
+  "vegetables-soups-salads": {
+    title: "Soups & vegetables",
+    description: "Warm soups, salads and vegetable plates for the table or a lighter meal.",
+  },
+  kabobs: {
+    title: "From the grill",
+    description: "Choose the cut you enjoy; grill plates are served with salad, plain rice and tea.",
+  },
+  rice: {
+    title: "Rice",
+    description: "Complete rice plates, from classic Qabili Pallau to shank-centered Muling Pallau.",
+  },
+  "burgers-wraps": {
+    title: "Burgers & wraps",
+    description: "Straightforward handheld choices, from a beef burger to a kabob-filled Turkish Wrap.",
+  },
+  dessert: {
+    title: "Dessert",
+    description: "Finish with Firni, Afghan ice cream, Baklava or a house cookie with tea.",
+  },
+  drinks: {
+    title: "Drinks",
+    description: "Tea, yogurt drink and fresh juices to sit beside the meal or finish it.",
+  },
 };
 
 const popularItems = popularDishNames
@@ -161,11 +190,12 @@ export default function Home() {
     return orderMenuItems.filter((item) => item.sectionId === activeCategory);
   }, [activeCategory, query]);
 
-  const activeLabel = query
-    ? `Search results for “${query.trim()}”`
-    : activeCategory === "popular"
-      ? "Popular dishes"
-      : shortCategoryLabels[activeCategory];
+  const activeGuidance = query
+    ? {
+        title: `Results for “${query.trim()}”`,
+        description: "Matching dishes from every part of the Kunduz menu.",
+      }
+    : categoryGuidance[activeCategory];
 
   const selectCategory = (category: string) => {
     setActiveCategory(category);
@@ -230,8 +260,8 @@ export default function Home() {
             onTimeUpdate={(event) => syncHeroScene(event.currentTarget.currentTime)}
             onSeeked={(event) => syncHeroScene(event.currentTarget.currentTime)}
           >
-            <source media="(max-width: 820px)" src={sitePath("/videos/kunduz-table-film-mobile.mp4")} type="video/mp4" />
-            <source src={sitePath("/videos/kunduz-table-film-desktop.mp4")} type="video/mp4" />
+            <source media="(max-width: 820px)" src={sitePath("/videos/kunduz-table-film-mobile.mp4?v=20260814-smooth")} type="video/mp4" />
+            <source src={sitePath("/videos/kunduz-table-film-desktop.mp4?v=20260814-smooth")} type="video/mp4" />
           </video>
           <div className="hero-film-shade" aria-hidden="true" />
 
@@ -299,34 +329,19 @@ export default function Home() {
               <h2 id="menu-title">Menu</h2>
             </div>
             <div className="menu-intro-copy">
-              <strong>Choose a dish. Make it yours. Add it to your order.</strong>
+              <strong>See the plate. Read what it is. Order without guessing.</strong>
               <p>Pickup at 3399 Clayton Rd. Payment is collected at the restaurant.</p>
             </div>
           </header>
-
-          <div className="menu-photo-rail" aria-label="Food photographed at Kunduz Kabab">
-            {approvedMenuPhotography.map((photo, index) => (
-              <figure key={photo.src}>
-                <Image
-                  src={sitePath(photo.src)}
-                  alt={index === 0 ? "Food photographed at Kunduz Kabab" : ""}
-                  fill
-                  sizes="(max-width: 760px) 86vw, 33vw"
-                  style={{ objectPosition: photo.position }}
-                />
-              </figure>
-            ))}
-            <p>Restaurant photography by Latif Galerie</p>
-          </div>
 
           {ownerReviewMode ? (
             <aside className="owner-review-banner" aria-label="Owner review notes">
               <div>
                 <span>Owner review copy</span>
-                <strong>Ten menu facts and the exact dish-photo mapping still need Amon’s confirmation.</strong>
+                <strong>Twenty-three exact dish photographs are placed. Thirty-four dishes still need their own confirmed plate photo.</strong>
               </div>
               <div className="owner-review-copy">
-                <p>The final design is in place. Ambiguous dishes cannot be ordered with one tap, and Latif photographs are shown only as restaurant photography until the exact dish names are confirmed.</p>
+                <p>The current cards never relabel another plate. Ten unresolved menu facts remain protected from one-tap ordering until Amon confirms them.</p>
                 <a href={sitePath("/downloads/Kunduz-Kabab-owner-review-menu.pdf")} target="_blank" rel="noreferrer">
                   Download the 57-dish printed-menu proof <ArrowRight size={15} />
                 </a>
@@ -338,7 +353,7 @@ export default function Home() {
             <div className="menu-browser">
               <div className="menu-toolbar">
                 <div className="menu-tabs" aria-label="Menu categories">
-                  <button type="button" className={activeCategory === "popular" && !query ? "active" : undefined} aria-pressed={activeCategory === "popular" && !query} onClick={() => selectCategory("popular")}>Popular</button>
+                  <button type="button" className={activeCategory === "popular" && !query ? "active" : undefined} aria-pressed={activeCategory === "popular" && !query} onClick={() => selectCategory("popular")}>Start here</button>
                   {menuSections.map((section) => (
                     <button
                       type="button"
@@ -359,7 +374,7 @@ export default function Home() {
                     type="text"
                     role="searchbox"
                     inputMode="search"
-                    placeholder="Search dishes"
+                    placeholder="Search by dish or ingredient"
                     value={query}
                     onChange={(event) => {
                       setQuery(event.target.value);
@@ -370,7 +385,11 @@ export default function Home() {
               </div>
 
               <div className="menu-browser-heading" aria-live="polite" ref={menuResultsRef}>
-                <h3>{activeLabel}</h3>
+                <div>
+                  <p className="menu-section-kicker">Kunduz menu</p>
+                  <h3>{activeGuidance.title}</h3>
+                  <p>{activeGuidance.description}</p>
+                </div>
                 <span>{categoryItems.length} {categoryItems.length === 1 ? "dish" : "dishes"}</span>
               </div>
 
@@ -380,16 +399,38 @@ export default function Home() {
                     <article className="compact-menu-item" key={`${item.sectionId}-${item.name}`}>
                       <button
                         type="button"
-                        className="dish-menu-button dish-menu-button-no-image"
+                        className={`dish-menu-button ${item.image ? "" : "dish-menu-button-photo-pending"}`}
                         onClick={() => setSelectedDish(item)}
                         aria-label={item.orderable ? `Order ${item.name}` : `View ${item.name} and call to order`}
                       >
+                        <div className={`menu-dish-photo ${item.image ? "" : "menu-dish-photo-pending"}`}>
+                          {item.image ? (
+                            <Image
+                              src={sitePath(item.image)}
+                              alt={item.imageAlt ?? ""}
+                              fill
+                              sizes="(max-width: 560px) 116px, (max-width: 980px) 180px, 220px"
+                              style={{ objectPosition: item.imagePosition }}
+                            />
+                          ) : (
+                            <div aria-label={`Aman-approved photograph for ${item.name} is still needed`}>
+                              <Image src={sitePath("/favicon.png")} alt="" width={38} height={38} unoptimized />
+                              <span>Photo to confirm</span>
+                            </div>
+                          )}
+                        </div>
                         <div className="menu-dish-copy">
                           <div className="menu-dish-title">
                             <h4>{item.name}</h4>
                             {item.native ? <span lang="fa" dir="rtl">{item.native}</span> : null}
                           </div>
                           {item.description ? <p>{item.description}</p> : null}
+                          {item.recommendation ? (
+                            <p className="menu-dish-recommendation">
+                              <span>{item.recommendation.startsWith("Kunduz recommends:") ? "Kunduz recommends" : "Service note"}</span>{" "}
+                              {item.recommendation.replace(/^Kunduz recommends:\s*/i, "")}
+                            </p>
+                          ) : null}
                           {item.tags?.length ? (
                             <div className="menu-dish-tags" aria-label="Dish details">
                               {item.tags.map((tag) => <span key={tag}>{tag}</span>)}
@@ -403,7 +444,7 @@ export default function Home() {
                           ) : null}
                           <footer>
                             <strong>{item.price}</strong>
-                            <span>{item.orderable ? "Choose & add" : "Needs confirmation"} <ArrowRight size={16} /></span>
+                            <span>{item.orderable ? "Order" : "Call to confirm"} <ArrowRight size={16} /></span>
                           </footer>
                         </div>
                       </button>
@@ -431,7 +472,7 @@ export default function Home() {
 
         <section className="restaurant-details" id="visit" aria-labelledby="visit-title">
           <div className="details-photo">
-            <Image src={sitePath("/images/gallery/zfc-0202.jpg")} alt="Kunduz Kabab mixed grill plate" fill sizes="(max-width: 820px) 100vw, 42vw" />
+            <Image src={sitePath("/images/aman-menu/kunduz-combo-plate.jpg")} alt="Kunduz Combo Plate with rice and assorted kabobs" fill sizes="(max-width: 820px) 100vw, 42vw" />
           </div>
           <div className="details-content">
             <p className="section-label">Visit and groups</p>

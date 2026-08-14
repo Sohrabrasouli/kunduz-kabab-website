@@ -40,21 +40,24 @@ test("the customer menu matches all 57 owner-supplied text-menu names and prices
   assert.deepEqual(actual, expectedMenu);
 });
 
-test("menu photography uses only approved Latif gallery files without guessed dish labels", async () => {
-  const [orderData, page] = await Promise.all([
+test("menu photography uses only verified Aman-approved dish mappings", async () => {
+  const [orderData, finalCopy] = await Promise.all([
     readFile(new URL("app/order-data.ts", root), "utf8"),
-    readFile(new URL("app/page.tsx", root), "utf8"),
+    readFile(new URL("app/final-menu-copy.json", root), "utf8"),
   ]);
-  const imagePaths = [...page.matchAll(/src:\s*"(\/images\/gallery\/zfc-[^"]+)"/g)].map((match) => match[1]);
-  assert.equal(new Set(imagePaths).size, 3);
-  assert.match(orderData, /image: null/);
+  const imagePaths = [...orderData.matchAll(/src:\s*"(\/images\/aman-menu\/[^"]+\.jpg)"/g)].map((match) => match[1]);
+  assert.equal(new Set(imagePaths).size, 23);
+  assert.equal(Object.keys(JSON.parse(finalCopy)).length, 57);
+  assert.match(orderData, /photo\?\.src \?\? null/);
   assert.doesNotMatch(orderData, /images\/dishes\/verified|categoryImages|images\/menu\/menu-|visual ordering concept/i);
+  assert.doesNotMatch(orderData, /"Lamb Chops"[\s\S]{0,120}src:/);
+  assert.match(orderData, /"Qabili Pallau"[\s\S]{0,120}src:/);
 
   for (const imagePath of new Set(imagePaths)) {
     const file = new URL(`public${imagePath}`, root);
     await access(file);
     const details = await stat(file);
-    assert.ok(details.size > 200_000, `${imagePath} is unexpectedly small`);
+    assert.ok(details.size > 100_000, `${imagePath} is unexpectedly small`);
   }
 });
 

@@ -1,4 +1,5 @@
 import { menuSections, type MenuItem } from "./menu-data";
+import finalMenuCopy from "./final-menu-copy.json";
 
 export type ReviewSource = {
   label: string;
@@ -22,6 +23,8 @@ export type OrderDish = MenuItem & {
   sectionNote?: string;
   image: string | null;
   imageAlt: string | null;
+  imagePosition: string;
+  recommendation: string | null;
   priceCents: number | null;
   orderable: boolean;
   restaurantIntro: string;
@@ -29,6 +32,113 @@ export type OrderDish = MenuItem & {
   evidence: ReviewSource[];
   choices: DishChoice[];
   aliases: string[];
+};
+
+type FinalMenuCopy = {
+  description: string;
+  served_with: string;
+};
+
+const finalCopyByDish = finalMenuCopy as Record<string, FinalMenuCopy>;
+
+// Aman approved this new restaurant-photo set. Every assignment below was
+// checked against the complete 71-file contact sheet and the independent menu
+// audit. Alternate angles are intentionally not relabeled as other dishes.
+const approvedDishPhotos: Partial<
+  Record<string, { src: string; alt: string; position?: string }>
+> = {
+  Bolani: {
+    src: "/images/aman-menu/bolani.jpg",
+    alt: "Kunduz Kabab Bolani with yogurt",
+  },
+  Manto: {
+    src: "/images/aman-menu/manto.jpg",
+    alt: "Kunduz Kabab Manto finished with yogurt and chana dahl",
+  },
+  "Bodinjon Borani": {
+    src: "/images/aman-menu/bodinjon-borani.jpg",
+    alt: "Kunduz Kabab Bodinjon Borani with garlic yogurt and mint",
+  },
+  Aush: {
+    src: "/images/aman-menu/aush.jpg",
+    alt: "A bowl of Aush photographed at Kunduz Kabab",
+  },
+  "Chicken Vegetable Soup": {
+    src: "/images/aman-menu/chicken-vegetable-soup.jpg",
+    alt: "Chicken vegetable soup photographed at Kunduz Kabab",
+  },
+  "Italian Salad": {
+    src: "/images/aman-menu/italian-salad.jpg",
+    alt: "Kunduz Kabab Italian salad",
+  },
+  "Tikka Kabob": {
+    src: "/images/aman-menu/tikka-kabob.jpg",
+    alt: "Kunduz Kabab lamb Tikka skewers",
+  },
+  "Combo Kabob Plate": {
+    src: "/images/aman-menu/combo-kabob-plate.jpg",
+    alt: "An example Kunduz Combo Kabob Plate with chicken and lamb",
+  },
+  "Chopan Kabob": {
+    src: "/images/aman-menu/chopan-kabob.jpg",
+    alt: "Kunduz Kabab Chopan Kabob with rice and salad",
+  },
+  Chainaki: {
+    src: "/images/aman-menu/chainaki.jpg",
+    alt: "Kunduz Kabab Chainaki served from a clay teapot",
+  },
+  "Shami Kabob": {
+    src: "/images/aman-menu/shami-kabob.jpg",
+    alt: "Kunduz Kabab Shami Kabob with rice and salad",
+  },
+  "Chicken Kabob": {
+    src: "/images/aman-menu/chicken-kabob.jpg",
+    alt: "Kunduz Kabab Chicken Kabob with rice and salad",
+  },
+  "Fried Fish": {
+    src: "/images/aman-menu/fried-fish.jpg",
+    alt: "Kunduz Kabab whole Fried Fish",
+  },
+  "Chapli Kabob": {
+    src: "/images/aman-menu/chapli-kabob.jpg",
+    alt: "Kunduz Kabab Chapli Kabob with rice",
+  },
+  "Kunduz Combo Plate": {
+    src: "/images/aman-menu/kunduz-combo-plate.jpg",
+    alt: "Kunduz Combo Plate with rice and assorted kabobs",
+  },
+  "Qabili Pallau": {
+    src: "/images/aman-menu/qabili-pallau.jpg",
+    alt: "Kunduz Kabab Qabili Pallau with lamb, carrots and raisins",
+  },
+  "Muling Pallau": {
+    src: "/images/aman-menu/muling-pallau.jpg",
+    alt: "Kunduz Kabab Muling Pallau with a whole shank",
+  },
+  "Lamb / Mutton Shinwari Karahi": {
+    src: "/images/aman-menu/lamb-shinwari-karahi.jpg",
+    alt: "Lamb Shinwari Karahi photographed at Kunduz Kabab",
+  },
+  "Chicken Shinwari Karahi": {
+    src: "/images/aman-menu/chicken-shinwari-karahi.jpg",
+    alt: "Chicken Shinwari Karahi photographed at Kunduz Kabab",
+  },
+  Firni: {
+    src: "/images/aman-menu/firni.jpg",
+    alt: "Kunduz Kabab Firni topped with pistachios",
+  },
+  "Sheer Yakh": {
+    src: "/images/aman-menu/sheer-yakh.jpg",
+    alt: "Kunduz Kabab Sheer Yakh",
+  },
+  Baklava: {
+    src: "/images/aman-menu/baklava.jpg",
+    alt: "Baklava photographed at Kunduz Kabab",
+  },
+  "Yogurt Drink": {
+    src: "/images/aman-menu/yogurt-drink.jpg",
+    alt: "Kunduz Kabab Yogurt Drink",
+  },
 };
 
 const sources = {
@@ -66,10 +176,8 @@ const sources = {
   },
 } satisfies Record<string, ReviewSource>;
 
-// Amon asked that the customer menu use only Latif Galerie photography. The
-// gallery does not identify each photograph by dish, so no photograph is
-// attached to a named item until he confirms the exact mapping. Approved
-// gallery photographs are used at restaurant/category level instead.
+// Public guest evidence remains separate from the owner-approved photography.
+// A photograph supports recognition; it is never treated as review evidence.
 
 type EvidenceEntry = {
   restaurantIntro?: string;
@@ -243,6 +351,12 @@ function defaultRestaurantIntro(item: MenuItem, sectionLabel: string) {
 
 export const orderMenuItems: OrderDish[] = menuSections.flatMap((section) =>
   section.items.map((item) => {
+    const finalCopy = finalCopyByDish[item.name];
+    const customerItem = {
+      ...item,
+      description: finalCopy?.description ?? item.description,
+    };
+    const photo = approvedDishPhotos[item.name];
     const directEvidence = evidenceByDish[item.name];
     const fallbackEvidence = categoryEvidence[section.id];
     const priceCents = priceToCents(item.price);
@@ -250,16 +364,19 @@ export const orderMenuItems: OrderDish[] = menuSections.flatMap((section) =>
     const requiresCall = requiresRestaurantConfirmation.has(item.name);
 
     return {
-      ...item,
+      ...customerItem,
       id: dishId(item.name),
       sectionId: section.id,
       sectionLabel: section.label,
       sectionNote: section.note,
-      image: null,
-      imageAlt: null,
+      image: photo?.src ?? null,
+      imageAlt: photo?.alt ?? null,
+      imagePosition: photo?.position ?? "center",
+      recommendation: finalCopy?.served_with ?? null,
       priceCents,
       orderable: priceCents !== null && !advanceOrder && !requiresCall,
-      restaurantIntro: directEvidence?.restaurantIntro ?? defaultRestaurantIntro(item, section.label),
+      restaurantIntro:
+        directEvidence?.restaurantIntro ?? defaultRestaurantIntro(customerItem, section.label),
       guestSignal: directEvidence?.guestSignal ?? fallbackEvidence?.guestSignal ?? null,
       evidence: directEvidence?.evidence ?? fallbackEvidence?.evidence ?? [],
       choices: choicesByDish[item.name] ?? [],
